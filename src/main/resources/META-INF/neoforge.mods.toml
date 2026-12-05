@@ -1,24 +1,24 @@
-modLoader = "javafml"
-loaderVersion = "[4,)"
-license = "All Rights Reserved"
+license="All Rights Reserved"
 
 [[mods]]
-modId = "hey"
-version = "1.0"
-displayName = "ZenFeiyu"
-authors = "Shirona1337"
-description = '''Open sourced zen client'''
+modId="hey"
+version="1.0"
+displayName="ZenFeiyu"
+authors="Shirona1337"
+description='''Open sourced zen client'''
+[[mixins]]
+config="Naven-Modern.mixins.json"
 
 [[dependencies.hey]]
-modId = "neoforge"
-type = "required"
-versionRange = "[21.11,21.12)"
-ordering = "NONE"
-side = "BOTH"
+modId="neoforge"
+type="required"
+versionRange="[21.11,21.12)"
+ordering="NONE"
+side="BOTH"
 
 [[dependencies.hey]]
-modId = "minecraft"
-type = "required"
-versionRange = "[1.21.11,1.22)"
-ordering = "NONE"
-side = "BOTH"
+modId="minecraft"
+type="required"
+versionRange="[1.21.11,1.22)"
+ordering="NONE"
+side="BOTH"

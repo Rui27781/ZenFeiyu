@@ -34,3 +34,6 @@ native/dll/src/generated_names.h
 .ref/
 .gradle-home/
 
+
+.build/
+
