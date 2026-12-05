@@ -145,8 +145,7 @@ public abstract class MixinLocalPlayer extends AbstractClientPlayer {
       method = {"aiStep"},
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/client/player/LocalPlayer;isUsingItem()Z",
-         ordinal = 0
+         target = "Lnet/minecraft/client/player/LocalPlayer;isSlowDueToUsingItem()Z"
       )
    )
    public boolean onSlowdown(LocalPlayer localPlayer) {
