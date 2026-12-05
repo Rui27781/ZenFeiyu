@@ -13,7 +13,7 @@ public class ProjectionUtils {
    private static final Minecraft mc = Minecraft.getInstance();
 
    public static Vector2f project(double x, double y, double z, float renderPartialTicks) {
-      Vec3 camera_pos = mc.getEntityRenderDispatcher().camera.getPosition();
+      Vec3 camera_pos = mc.getEntityRenderDispatcher().camera.position();
       Quaternionf cameraRotation = new Quaternionf(mc.getEntityRenderDispatcher().camera.rotation());
       cameraRotation.conjugate();
       Vector3f result3f = new Vector3f((float)(x - camera_pos.x), (float)(y - camera_pos.y), (float)(z - camera_pos.z));

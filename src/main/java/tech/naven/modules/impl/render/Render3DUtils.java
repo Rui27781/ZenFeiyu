@@ -39,8 +39,10 @@ public final class Render3DUtils {
       MultiBufferSource.BufferSource source = mc().renderBuffers().bufferSource();
       VertexConsumer consumer = source.getBuffer(EspRenderTypes.filledBox());
       withLevelProjection(() -> {
-         ShapeRenderer.addChainedFilledBoxVertices(
-            stack, consumer, box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, red, green, blue, alpha
+         ShapeRenderer.renderShape(
+            stack, consumer, net.minecraft.world.phys.shapes.Shapes.create(box), 0.0, 0.0, 0.0,
+            ((int) (alpha * 255.0F) << 24) | ((int) (red * 255.0F) << 16) | ((int) (green * 255.0F) << 8) | (int) (blue * 255.0F),
+            alpha
          );
          source.endLastBatch();
       });
@@ -50,9 +52,37 @@ public final class Render3DUtils {
       MultiBufferSource.BufferSource source = mc().renderBuffers().bufferSource();
       VertexConsumer consumer = source.getBuffer(EspRenderTypes.outlinedBox());
       withLevelProjection(() -> {
-         ShapeRenderer.renderLineBox(stack.last(), consumer, box, red, green, blue, alpha);
+         lineBox(stack.last(), consumer, box, red, green, blue, alpha);
          source.endLastBatch();
       });
+   }
+
+   private static void lineBox(PoseStack.Pose pose, VertexConsumer consumer, AABB box,
+                               float red, float green, float blue, float alpha) {
+      float x1 = (float) box.minX;
+      float y1 = (float) box.minY;
+      float z1 = (float) box.minZ;
+      float x2 = (float) box.maxX;
+      float y2 = (float) box.maxY;
+      float z2 = (float) box.maxZ;
+      edge(pose, consumer, x1, y1, z1, x2, y1, z1, red, green, blue, alpha);
+      edge(pose, consumer, x1, y1, z1, x1, y2, z1, red, green, blue, alpha);
+      edge(pose, consumer, x1, y1, z1, x1, y1, z2, red, green, blue, alpha);
+      edge(pose, consumer, x2, y2, z2, x1, y2, z2, red, green, blue, alpha);
+      edge(pose, consumer, x2, y2, z2, x2, y1, z2, red, green, blue, alpha);
+      edge(pose, consumer, x2, y2, z2, x2, y2, z1, red, green, blue, alpha);
+      edge(pose, consumer, x1, y2, z2, x1, y2, z1, red, green, blue, alpha);
+      edge(pose, consumer, x1, y2, z1, x2, y2, z1, red, green, blue, alpha);
+      edge(pose, consumer, x2, y1, z1, x2, y2, z1, red, green, blue, alpha);
+      edge(pose, consumer, x1, y1, z2, x2, y1, z2, red, green, blue, alpha);
+      edge(pose, consumer, x2, y1, z2, x2, y2, z2, red, green, blue, alpha);
+      edge(pose, consumer, x1, y1, z2, x1, y2, z2, red, green, blue, alpha);
+   }
+
+   private static void edge(PoseStack.Pose pose, VertexConsumer consumer, float x1, float y1, float z1,
+                            float x2, float y2, float z2, float red, float green, float blue, float alpha) {
+      consumer.addVertex(pose, x1, y1, z1).setColor(red, green, blue, alpha);
+      consumer.addVertex(pose, x2, y2, z2).setColor(red, green, blue, alpha);
    }
 
    public static void lineStrip(PoseStack stack, List<Vec3> points, Vec3 camera, float red, float green, float blue, float alpha, double width) {

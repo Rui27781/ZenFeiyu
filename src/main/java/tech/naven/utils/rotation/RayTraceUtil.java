@@ -55,7 +55,7 @@ public final class RayTraceUtil {
       return Minecraft.getInstance()
          .player
          .level()
-         .clip(new ClipContext(vec3, vec32, Block.OUTLINE, pHitFluids ? Fluid.ANY : Fluid.NONE, Minecraft.getInstance().player));
+         .clip(new ClipContext(vec3, vec32, Block.OUTLINE, pHitFluids ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE, Minecraft.getInstance().player));
    }
 
    public static HitResult rayTraceBlocks(
@@ -68,7 +68,7 @@ public final class RayTraceUtil {
          var7 = returnLastUncollidableBlock ? Block.VISUAL : Block.OUTLINE;
       }
 
-      Fluid var8 = stopOnLiquid ? Fluid.ANY : Fluid.NONE;
+      ClipContext.Fluid var8 = stopOnLiquid ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE;
       ClipContext var9 = new ClipContext(vec31, vec32, var7, var8, var6);
       return Minecraft.getInstance().level.clip(var9);
    }
@@ -87,7 +87,7 @@ public final class RayTraceUtil {
          BlockHitResult blockHit = null;
          double blockDistance = range;
          if (!throughWalls) {
-            blockHit = Minecraft.getInstance().level.clip(new ClipContext(eyePosition, targetVec, Block.OUTLINE, Fluid.NONE, filterEntity));
+            blockHit = Minecraft.getInstance().level.clip(new ClipContext(eyePosition, targetVec, Block.OUTLINE, ClipContext.Fluid.NONE, filterEntity));
             blockDistance = blockHit.getType() == Type.BLOCK ? eyePosition.distanceTo(blockHit.getLocation()) : range;
          }
 
@@ -124,7 +124,7 @@ public final class RayTraceUtil {
                      Vec3 entityCenter = entityBox.getCenter();
                      BlockHitResult wallCheck = Minecraft.getInstance()
                         .level
-                        .clip(new ClipContext(eyePosition, entityCenter, Block.OUTLINE, Fluid.NONE, filterEntity));
+                        .clip(new ClipContext(eyePosition, entityCenter, Block.OUTLINE, ClipContext.Fluid.NONE, filterEntity));
                      if (wallCheck.getType() == Type.BLOCK && eyePosition.distanceToSqr(wallCheck.getLocation()) <= distSq) {
                         canHit = false;
                      }
@@ -144,7 +144,7 @@ public final class RayTraceUtil {
          } else {
             return !throughWalls && blockHit != null
                ? blockHit
-               : Minecraft.getInstance().level.clip(new ClipContext(eyePosition, targetVec, Block.OUTLINE, Fluid.NONE, filterEntity));
+               : Minecraft.getInstance().level.clip(new ClipContext(eyePosition, targetVec, Block.OUTLINE, ClipContext.Fluid.NONE, filterEntity));
          }
       } else {
          return null;

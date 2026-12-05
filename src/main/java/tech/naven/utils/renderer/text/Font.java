@@ -114,7 +114,6 @@ public class Font {
          Identifier location = Identifier.fromNamespaceAndPath("naven", "font/" + name);
          DynamicTexture texture = new DynamicTexture(() -> "naven-font-" + name, image);
          image = null;
-         texture.setFilter(true, false);
          minecraft.getTextureManager().register(location, texture);
          return location;
       } catch (Throwable var8) {

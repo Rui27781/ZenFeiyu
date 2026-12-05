@@ -75,7 +75,7 @@ public class MixinGameRenderer {
    )
    public void injectRender2DEvent(DeltaTracker deltaTracker, boolean renderLevel, CallbackInfo ci) {
 
-      GuiGraphics guiGraphics = new GuiGraphics(this.minecraft, this.guiRenderState);
+      GuiGraphics guiGraphics = new GuiGraphics(this.minecraft, this.guiRenderState, 0, 0);
       PoseStack stack = new PoseStack();
       Naven.getInstance().getEventManager().call(new EventRender2D(stack, guiGraphics));
 

@@ -73,7 +73,7 @@ public final class TextQuadRenderState implements GuiElementRenderState {
 
       return new TextQuadRenderState(
          RenderPipelines.GUI_TEXTURED,
-         TextureSetup.singleTexture(texture),
+         TextureSetup.singleTexture(texture, com.mojang.blaze3d.systems.RenderSystem.getSamplerCache().getClampToEdge(com.mojang.blaze3d.textures.FilterMode.NEAREST)),
          new Matrix3x2f(guiGraphics.pose()),
          guiGraphics.peekScissorStack(),
          builder.vertices(),

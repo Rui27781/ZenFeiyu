@@ -32,7 +32,7 @@ public class PlayerUtils {
          Vec3 vec3 = mc.player.getEyePosition(1.0F);
          Vec3 vec31 = getVectorForRotation(new Vector2f(yaw, pitch));
          Vec3 vec32 = vec3.add(vec31.x * blockReachDistance, vec31.y * blockReachDistance, vec31.z * blockReachDistance);
-         return mc.level.clip(new ClipContext(vec3, vec32, Block.OUTLINE, Fluid.NONE, mc.player));
+         return mc.level.clip(new ClipContext(vec3, vec32, Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
       } else {
          return null;
       }

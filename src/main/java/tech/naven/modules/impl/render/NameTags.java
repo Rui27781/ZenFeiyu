@@ -102,7 +102,7 @@ public class NameTags extends Module {
     }
 
     private BlockPos getSpawnPosition(ClientLevel p_117922_) {
-        return p_117922_.dimensionType().natural() ? p_117922_.getRespawnData().pos() : null;
+        return p_117922_.dimensionType().hasSkyLight() ? p_117922_.getRespawnData().pos() : null;
     }
 
     @EventTarget

@@ -211,7 +211,7 @@ public class Projectile extends Module {
             Vec3 arrowPos = new Vec3(arrowPosX, arrowPosY, arrowPosZ);
             Vec3 postArrowPos = new Vec3(arrowPosX + arrowMotionX, arrowPosY + arrowMotionY, arrowPosZ + arrowMotionZ);
             path.add(arrowPos);
-            ClipContext context = new ClipContext(arrowPos, postArrowPos, Block.COLLIDER, Fluid.NONE, mc.player);
+            ClipContext context = new ClipContext(arrowPos, postArrowPos, Block.COLLIDER, ClipContext.Fluid.NONE, mc.player);
             BlockHitResult clip = mc.level.clip(context);
             if (clip.getType() != Type.MISS) {
                return new Projectile.Path(path, clip);

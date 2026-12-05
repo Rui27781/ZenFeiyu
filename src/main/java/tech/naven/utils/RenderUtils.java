@@ -75,7 +75,7 @@ public class RenderUtils {
       float x1 = Math.max(minX, maxX);
       float y0 = Math.min(minY, maxY);
       float y1 = Math.max(minY, maxY);
-      submitMesh(Mode.QUADS, RenderType.debugQuads(), consumer -> rectVertices(consumer, matrix, x0, y0, x1, y1, color));
+      submitMesh(Mode.QUADS, tech.naven.utils.renderer.RenderTypeCompat.DEBUG_QUADS, consumer -> rectVertices(consumer, matrix, x0, y0, x1, y1, color));
    }
 
    private static void rectVertices(VertexConsumer consumer, Matrix4f matrix, float minX, float minY, float maxX, float maxY, int color) {
@@ -151,12 +151,12 @@ public class RenderUtils {
 
    public static BlockPos getCameraBlockPos() {
       Camera camera = mc.getEntityRenderDispatcher().camera;
-      return camera.getBlockPosition();
+      return camera.blockPosition();
    }
 
    public static Vec3 getCameraPos() {
       Camera camera = mc.getEntityRenderDispatcher().camera;
-      return camera.getPosition();
+      return camera.position();
    }
 
    public static RegionPos getCameraRegion() {
@@ -176,7 +176,7 @@ public class RenderUtils {
       Matrix4f matrix = poseStack.last().pose();
       float halfWidth = size / widthDiv;
       float height = size / heightDiv;
-      submitMesh(Mode.TRIANGLE_FAN, RenderType.debugTriangleFan(), consumer -> {
+      submitMesh(Mode.TRIANGLE_FAN, tech.naven.utils.renderer.RenderTypeCompat.DEBUG_TRIANGLE_FAN, consumer -> {
          consumer.addVertex(matrix, x, y, 0.0F).setColor(color);
          consumer.addVertex(matrix, x - halfWidth, y + size, 0.0F).setColor(color);
          consumer.addVertex(matrix, x, y + height, 0.0F).setColor(color);
@@ -288,7 +288,7 @@ public class RenderUtils {
       final int drawColor = color;
       final float[] perimeter = buildRoundedRectPerimeter(drawX, drawY, drawWidth, drawHeight, radius);
       Matrix4f matrix = poseStack.last().pose();
-      submitMesh(Mode.QUADS, RenderType.debugQuads(), consumer -> writeFanQuads(consumer, matrix, perimeter, drawColor));
+      submitMesh(Mode.QUADS, tech.naven.utils.renderer.RenderTypeCompat.DEBUG_QUADS, consumer -> writeFanQuads(consumer, matrix, perimeter, drawColor));
    }
 
    public static void drawRoundedRect(GuiGraphics guiGraphics, float x, float y, float width, float height, float edgeRadius, int color) {
@@ -361,7 +361,7 @@ public class RenderUtils {
 
    public static void drawSolidBox(AABB bb, PoseStack matrixStack) {
       Matrix4f matrix = matrixStack.last().pose();
-      submitMesh(Mode.QUADS, RenderType.debugQuads(), consumer -> solidBoxVertices(consumer, matrix, bb, -1));
+      submitMesh(Mode.QUADS, tech.naven.utils.renderer.RenderTypeCompat.DEBUG_QUADS, consumer -> solidBoxVertices(consumer, matrix, bb, -1));
    }
 
    public static void drawOutlinedBox(PoseStack matrixStack) {
@@ -370,7 +370,7 @@ public class RenderUtils {
 
    public static void drawOutlinedBox(AABB bb, PoseStack matrixStack) {
       Matrix4f matrix = matrixStack.last().pose();
-      submitMesh(Mode.DEBUG_LINES, RenderType.lines(), consumer -> outlinedBoxVertices(consumer, matrix, bb, -1));
+      submitMesh(Mode.DEBUG_LINES, net.minecraft.client.renderer.rendertype.RenderTypes.LINES, consumer -> outlinedBoxVertices(consumer, matrix, bb, -1));
    }
 
    public static void drawSolidBox(AABB bb, BufferBuilder bufferBuilder) {

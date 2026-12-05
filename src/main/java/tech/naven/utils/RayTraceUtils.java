@@ -83,7 +83,7 @@ public class RayTraceUtils {
       Vec3 vec3 = new Vec3(mc.player.getX(), mc.player.getY() + 1.62, mc.player.getZ());
       Vec3 vec31 = calculateViewVector(pXRot, pYRot);
       Vec3 vec32 = vec3.add(vec31.x * pHitDistance, vec31.y * pHitDistance, vec31.z * pHitDistance);
-      return mc.player.level().clip(new ClipContext(vec3, vec32, Block.OUTLINE, pHitFluids ? Fluid.ANY : Fluid.NONE, mc.player));
+      return mc.player.level().clip(new ClipContext(vec3, vec32, Block.OUTLINE, pHitFluids ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE, mc.player));
    }
 
    public static HitResult rayTraceBlocks(
@@ -96,7 +96,7 @@ public class RayTraceUtils {
          var7 = returnLastUncollidableBlock ? Block.VISUAL : Block.OUTLINE;
       }
 
-      Fluid var8 = stopOnLiquid ? Fluid.ANY : Fluid.NONE;
+      ClipContext.Fluid var8 = stopOnLiquid ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE;
       ClipContext var9 = new ClipContext(vec31, vec32, var7, var8, var6);
       return mc.level.clip(var9);
    }

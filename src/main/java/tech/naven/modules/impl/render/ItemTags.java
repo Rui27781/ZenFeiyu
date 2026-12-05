@@ -237,7 +237,7 @@ public class ItemTags extends Module {
             this.tagGroups.size(),
             this.entityPositions.size(),
             fmt(camera.x), fmt(camera.y), fmt(camera.z),
-            fmt((double)liveCamera.getYRot()), fmt((double)liveCamera.getXRot()),
+            fmt((double)liveCamera.yRot()), fmt((double)liveCamera.xRot()),
             mc.getWindow().getGuiScaledWidth(),
             mc.getWindow().getGuiScaledHeight(),
             mc.getWindow().getWidth(),

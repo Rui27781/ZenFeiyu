@@ -5,7 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 import net.minecraft.core.Direction;
-import com.mojang.math.Axis;
+import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -141,7 +141,11 @@ public class Line {
    }
 
    private static double getComponentAlongAxis(Vec3 vec, Axis axis) {
-      return axis.choose(vec.x, vec.y, vec.z);
+      return switch (axis) {
+         case X -> vec.x;
+         case Y -> vec.y;
+         case Z -> vec.z;
+      };
    }
 
    private static double getCoordinate(AABB box, Direction dir) {
