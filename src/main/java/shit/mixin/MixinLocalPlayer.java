@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventMotion;
 import shit.zen.events.impl.EventSlowdown;
@@ -74,16 +74,16 @@ public abstract class MixinLocalPlayer extends AbstractClientPlayer {
       )}
    )
    public void injectUpdateEvent(CallbackInfo ci) {
-      Naven.getInstance().getEventManager().call(new EventUpdate());
-      Naven.getInstance().getEventManager().call(new EventSprint());
+      ZenFeiyu.getInstance().getEventManager().call(new EventUpdate());
+      ZenFeiyu.getInstance().getEventManager().call(new EventSprint());
    }
 
    @Overwrite
    private void sendPosition() {
       EventMotion eventPre = new EventMotion(EventType.PRE, this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot(), this.onGround());
-      Naven.getInstance().getEventManager().call(eventPre);
+      ZenFeiyu.getInstance().getEventManager().call(eventPre);
       if (eventPre.isCancelled()) {
-         Naven.getInstance().getEventManager().call(new EventMotion(EventType.POST, eventPre.getYaw(), eventPre.getPitch()));
+         ZenFeiyu.getInstance().getEventManager().call(new EventMotion(EventType.POST, eventPre.getYaw(), eventPre.getPitch()));
       } else {
          this.sendIsSprintingIfNeeded();
          if (this.isControlledCamera()) {
@@ -137,7 +137,7 @@ public abstract class MixinLocalPlayer extends AbstractClientPlayer {
             this.autoJumpEnabled = (Boolean)this.minecraft.options.autoJump().get();
          }
 
-         Naven.getInstance().getEventManager().call(new EventMotion(EventType.POST, eventPre.getYaw(), eventPre.getPitch()));
+         ZenFeiyu.getInstance().getEventManager().call(new EventMotion(EventType.POST, eventPre.getYaw(), eventPre.getPitch()));
       }
    }
 
@@ -151,7 +151,7 @@ public abstract class MixinLocalPlayer extends AbstractClientPlayer {
    )
    public boolean onSlowdown(LocalPlayer localPlayer) {
       EventSlowdown event = new EventSlowdown(localPlayer.isUsingItem());
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       return event.isSlowdown();
    }
 
@@ -164,7 +164,7 @@ public abstract class MixinLocalPlayer extends AbstractClientPlayer {
    )
    public boolean onSlowdownInput(LocalPlayer localPlayer) {
       EventSlowdown event = new EventSlowdown(localPlayer.isUsingItem());
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       return event.isSlowdown();
    }
 }

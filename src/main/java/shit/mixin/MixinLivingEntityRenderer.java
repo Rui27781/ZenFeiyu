@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventRotationAnimation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -37,7 +37,7 @@ public class MixinLivingEntityRenderer {
       }
 
       EventRotationAnimation event = new EventRotationAnimation(pEnd, pStart, 0.0F, 0.0F);
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       return Mth.rotLerp(pDelta, event.getLastYaw(), event.getYaw());
    }
 
@@ -56,7 +56,7 @@ public class MixinLivingEntityRenderer {
       }
 
       EventRotationAnimation event = new EventRotationAnimation(0.0F, 0.0F, pitch, pitch);
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       return Mth.lerp(pPartialTicks, event.getLastPitch(), event.getPitch());
    }
 }

@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.render;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventRunTicks;
@@ -233,7 +233,7 @@ public class Animations extends Module {
    }
 
    private LivingEntity getAuraTarget() {
-      Aura aura = (Aura) Naven.getInstance().getModuleManager().getModule(Aura.class);
+      Aura aura = (Aura) ZenFeiyu.getInstance().getModuleManager().getModule(Aura.class);
       if (aura == null || !aura.isEnabled()) {
          return null;
       }

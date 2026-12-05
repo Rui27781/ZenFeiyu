@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.move;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventPacket;
@@ -105,7 +105,7 @@ public class NoSlow extends Module {
 
    public static boolean isDesyncing() {
       try {
-         Module module = Naven.getInstance().getModuleManager().getModule(NoSlow.class);
+         Module module = ZenFeiyu.getInstance().getModuleManager().getModule(NoSlow.class);
          return module instanceof NoSlow noSlow && noSlow.buffering;
       } catch (Throwable ignored) {
          return false;
@@ -157,7 +157,7 @@ public class NoSlow extends Module {
 
    private boolean scaffoldActive() {
       try {
-         Module scaffold = Naven.getInstance().getModuleManager().getModule(Scaffold.class);
+         Module scaffold = ZenFeiyu.getInstance().getModuleManager().getModule(Scaffold.class);
          return scaffold != null && scaffold.isEnabled();
       } catch (Throwable ignored) {
          return false;

@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.render;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.modules.Category;
 import shit.zen.modules.Module;
 import shit.zen.modules.ModuleInfo;
@@ -26,7 +26,7 @@ public class Glow extends Module {
    BooleanValue arrows = ValueBuilder.create(this, "Arrows").setDefaultBooleanValue(false).build().getBooleanValue();
 
    public static boolean shouldGlow(Entity entity) {
-      Glow module = (Glow)Naven.getInstance().getModuleManager().getModule(Glow.class);
+      Glow module = (Glow)ZenFeiyu.getInstance().getModuleManager().getModule(Glow.class);
       if (!module.isEnabled()) {
          return false;
       } else if (entity instanceof Player && module.players.getCurrentValue()) {

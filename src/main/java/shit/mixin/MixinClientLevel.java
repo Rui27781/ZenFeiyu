@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
@@ -18,13 +18,13 @@ public class MixinClientLevel {
       )
    )
    public void hookSkipTicks(Entity instance) {
-      if (Naven.skipTicks > 0 && instance == Minecraft.getInstance().player) {
-         Naven.skipTicks--;
+      if (ZenFeiyu.skipTicks > 0 && instance == Minecraft.getInstance().player) {
+         ZenFeiyu.skipTicks--;
          return;
       }
 
-      if (!Naven.skipTasks.isEmpty() && instance == Minecraft.getInstance().player) {
-         Runnable task = Naven.skipTasks.poll();
+      if (!ZenFeiyu.skipTasks.isEmpty() && instance == Minecraft.getInstance().player) {
+         Runnable task = ZenFeiyu.skipTasks.poll();
          if (task != null) {
             task.run();
          }

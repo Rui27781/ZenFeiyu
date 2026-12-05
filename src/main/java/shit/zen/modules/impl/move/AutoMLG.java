@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.move;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventHandlePacket;
@@ -101,9 +101,9 @@ public class AutoMLG extends Module {
          return false;
       }
 
-      Aura aura = (Aura)Naven.getInstance().getModuleManager().getModule(Aura.class);
+      Aura aura = (Aura)ZenFeiyu.getInstance().getModuleManager().getModule(Aura.class);
       boolean killAuraBusy = aura.isEnabled() && Aura.target != null && mc.player.distanceTo(Aura.target) <= (double)aura.getAimRange();
-      Velocity velocity = (Velocity)Naven.getInstance().getModuleManager().getModule(Velocity.class);
+      Velocity velocity = (Velocity)ZenFeiyu.getInstance().getModuleManager().getModule(Velocity.class);
       boolean velocityBusy = velocity.isEnabled() && Velocity.gotKB;
       return killAuraBusy || velocityBusy;
    }
@@ -148,7 +148,7 @@ public class AutoMLG extends Module {
          --this.coolDownTicks;
       }
 
-      if (((LongJump)Naven.getInstance().getModuleManager().getModule(LongJump.class)).isEnabled()) {
+      if (((LongJump)ZenFeiyu.getInstance().getModuleManager().getModule(LongJump.class)).isEnabled()) {
          return;
       }
 

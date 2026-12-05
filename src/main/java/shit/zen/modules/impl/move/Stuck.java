@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.move;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventMotion;
@@ -64,7 +64,7 @@ public class Stuck extends Module {
 
    @EventTarget
    public void onMotion(EventMotion e) {
-      Module scaffold = Naven.getInstance().getModuleManager().getModule(Scaffold.class);
+      Module scaffold = ZenFeiyu.getInstance().getModuleManager().getModule(Scaffold.class);
       if (scaffold.isEnabled()) {
          scaffold.toggle();
       } else {

@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.combat;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventHandlePacket;
@@ -556,7 +556,7 @@ public class Velocity extends Module {
    }
 
    private Aura aura() {
-      return (Aura)Naven.getInstance().getModuleManager().getModule(Aura.class);
+      return (Aura)ZenFeiyu.getInstance().getModuleManager().getModule(Aura.class);
    }
 
    private void info(String message) {

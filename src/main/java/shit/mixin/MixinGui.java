@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventRenderScoreboard;
 import shit.zen.events.impl.EventSetTitle;
@@ -49,7 +49,7 @@ public class MixinGui {
    )
    public void hookScoreboardHead(GuiGraphics pPoseStack, Objective pObjective, CallbackInfo ci) {
       pPoseStack.pose().pushMatrix();
-      Scoreboard module = (Scoreboard)Naven.getInstance().getModuleManager().getModule(Scoreboard.class);
+      Scoreboard module = (Scoreboard)ZenFeiyu.getInstance().getModuleManager().getModule(Scoreboard.class);
       if (module.isEnabled()) {
          pPoseStack.pose().translate(0.0F, module.down.getCurrentValue());
       }
@@ -72,7 +72,7 @@ public class MixinGui {
       )
    )
    public void hookRenderScore(GuiGraphics instance, Font pFont, Component pText, int pX, int pY, int pColor, boolean pDropShadow) {
-      Scoreboard module = (Scoreboard)Naven.getInstance().getModuleManager().getModule(Scoreboard.class);
+      Scoreboard module = (Scoreboard)ZenFeiyu.getInstance().getModuleManager().getModule(Scoreboard.class);
       if (!module.isEnabled() || !module.hideScore.getCurrentValue()) {
          instance.drawString(pFont, pText, pX, pY, pColor, pDropShadow);
       }
@@ -88,7 +88,7 @@ public class MixinGui {
    public MutableComponent hookScoreboardName(Team pPlayerTeam, Component pPlayerName) {
       MutableComponent mutableComponent = PlayerTeam.formatNameForTeam(pPlayerTeam, pPlayerName);
       EventRenderScoreboard event = new EventRenderScoreboard(mutableComponent);
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       return (MutableComponent)event.getComponent();
    }
 
@@ -102,7 +102,7 @@ public class MixinGui {
    public Component hookScoreboardTitle(Objective instance) {
       Component component = instance.getDisplayName();
       EventRenderScoreboard event = new EventRenderScoreboard(component);
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       return event.getComponent();
    }
 
@@ -113,7 +113,7 @@ public class MixinGui {
    )
    public void hookTitle(Component pTitle, CallbackInfo ci) {
       EventSetTitle event = new EventSetTitle(EventType.TITLE, pTitle);
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       if (!event.isCancelled()) {
          this.title = event.getTitle();
          this.titleTime = this.titleFadeInTime + this.titleStayTime + this.titleFadeOutTime;
@@ -128,7 +128,7 @@ public class MixinGui {
    )
    public void hookSubtitle(Component pSubtitle, CallbackInfo ci) {
       EventSetTitle event = new EventSetTitle(EventType.SUBTITLE, pSubtitle);
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       if (!event.isCancelled()) {
          this.subtitle = event.getTitle();
          ci.cancel();
@@ -141,7 +141,7 @@ public class MixinGui {
       cancellable = true
    )
    public void hookRenderEffects(GuiGraphics pPoseStack, DeltaTracker pDeltaTracker, CallbackInfo ci) {
-      NoRender noRender = (NoRender)Naven.getInstance().getModuleManager().getModule(NoRender.class);
+      NoRender noRender = (NoRender)ZenFeiyu.getInstance().getModuleManager().getModule(NoRender.class);
       if (noRender.isEnabled() && noRender.disableEffects.getCurrentValue()) {
          ci.cancel();
       }

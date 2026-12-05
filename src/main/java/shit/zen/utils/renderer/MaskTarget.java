@@ -1,6 +1,6 @@
 package shit.zen.utils.renderer;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventShader;
 import com.mojang.blaze3d.ProjectionType;
@@ -37,7 +37,7 @@ public final class MaskTarget {
       this.close();
       int usage = GpuTexture.USAGE_RENDER_ATTACHMENT | GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_COPY_DST;
       this.color = RenderSystem.getDevice()
-         .createTexture("Naven post-process mask", usage, TextureFormat.RGBA8, requestedW, requestedH, 1, 1);
+         .createTexture("ZenFeiyu post-process mask", usage, TextureFormat.RGBA8, requestedW, requestedH, 1, 1);
       this.colorView = RenderSystem.getDevice().createTextureView(this.color);
       this.width = requestedW;
       this.height = requestedH;
@@ -76,7 +76,7 @@ public final class MaskTarget {
             RenderSystem.disableScissorForRenderTypeDraws();
          }
 
-         Naven.getInstance().getEventManager().call(new EventShader(stack, type));
+         ZenFeiyu.getInstance().getEventManager().call(new EventShader(stack, type));
       } finally {
          if (scissorWasEnabled) {
             RenderSystem.enableScissorForRenderTypeDraws(scissorX, scissorY, scissorWidth, scissorHeight);

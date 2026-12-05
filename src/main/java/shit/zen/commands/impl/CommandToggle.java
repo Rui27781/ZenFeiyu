@@ -1,6 +1,6 @@
 package shit.zen.commands.impl;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.commands.Command;
 import shit.zen.commands.CommandInfo;
 import shit.zen.exceptions.NoSuchModuleException;
@@ -19,7 +19,7 @@ public class CommandToggle extends Command {
          String moduleName = args[0];
 
          try {
-            Module module = Naven.getInstance().getModuleManager().getModule(moduleName);
+            Module module = ZenFeiyu.getInstance().getModuleManager().getModule(moduleName);
             if (module != null) {
                module.toggle();
             } else {
@@ -33,7 +33,7 @@ public class CommandToggle extends Command {
 
    @Override
    public String[] onTab(String[] args) {
-      return Naven.getInstance()
+      return ZenFeiyu.getInstance()
          .getModuleManager()
          .getModules()
          .stream()

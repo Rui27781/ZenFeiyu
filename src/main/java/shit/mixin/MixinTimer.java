@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import net.minecraft.client.DeltaTracker;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,13 +31,13 @@ public class MixinTimer {
       cancellable = true
    )
    private void beginRenderTickHook(long timeMillis, boolean advanceGameTime, CallbackInfoReturnable<Integer> cir) {
-      if (Naven.TICK_TIMER != 1.0F) {
+      if (ZenFeiyu.TICK_TIMER != 1.0F) {
          this.realtimeDeltaTicks = (float)(timeMillis - this.lastUiMs) / this.msPerTick;
          this.lastUiMs = timeMillis;
          if (!advanceGameTime) {
             cir.setReturnValue(0);
          } else {
-            this.deltaTicks = (float)(timeMillis - this.lastMs) / this.msPerTick * Naven.TICK_TIMER;
+            this.deltaTicks = (float)(timeMillis - this.lastMs) / this.msPerTick * ZenFeiyu.TICK_TIMER;
             this.lastMs = timeMillis;
             this.deltaTickResidual = this.deltaTickResidual + this.deltaTicks;
             int i = (int)this.deltaTickResidual;

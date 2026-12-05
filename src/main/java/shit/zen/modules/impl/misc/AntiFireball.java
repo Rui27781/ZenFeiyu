@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.misc;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventMotion;
@@ -23,7 +23,7 @@ import net.minecraft.world.entity.projectile.hurtingprojectile.Fireball;
 public class AntiFireball extends Module {
    @EventTarget
    public void onMotion(EventMotion e) {
-      if (!Naven.getInstance().getModuleManager().getModule(LongJump.class).isEnabled()) {
+      if (!ZenFeiyu.getInstance().getModuleManager().getModule(LongJump.class).isEnabled()) {
          if (e.getType() == EventType.PRE) {
             Stream<Entity> stream = StreamSupport.stream(mc.level.entitiesForRendering().spliterator(), true);
             Optional<Fireball> fireball = stream.filter(entityx -> entityx instanceof Fireball && mc.player.distanceTo(entityx) < 6.0F)

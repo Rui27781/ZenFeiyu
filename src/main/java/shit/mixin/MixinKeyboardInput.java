@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventMoveInput;
 import net.minecraft.client.player.ClientInput;
 import net.minecraft.client.player.KeyboardInput;
@@ -22,7 +22,7 @@ public class MixinKeyboardInput extends ClientInput {
       float forward = keyPresses.forward() == keyPresses.backward() ? 0.0F : (keyPresses.forward() ? 1.0F : -1.0F);
       float strafe = keyPresses.left() == keyPresses.right() ? 0.0F : (keyPresses.left() ? 1.0F : -1.0F);
       EventMoveInput eventMoveInput = new EventMoveInput(forward, strafe, keyPresses.jump(), keyPresses.shift(), 0.3);
-      Naven.getInstance().getEventManager().call(eventMoveInput);
+      ZenFeiyu.getInstance().getEventManager().call(eventMoveInput);
       forward = eventMoveInput.getForward();
       strafe = eventMoveInput.getStrafe();
       this.keyPresses = new Input(

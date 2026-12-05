@@ -1,6 +1,6 @@
 package shit.zen.commands;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.commands.impl.CommandBind;
 import shit.zen.commands.impl.CommandConfig;
 import shit.zen.commands.impl.CommandLanguage;
@@ -23,7 +23,7 @@ public class CommandManager {
          throw new RuntimeException(var2);
       }
 
-      Naven.getInstance().getEventManager().register(this);
+      ZenFeiyu.getInstance().getEventManager().register(this);
    }
 
    private void initCommands() {

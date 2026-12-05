@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.misc;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.modules.Category;
 import shit.zen.modules.Module;
 import shit.zen.modules.ModuleInfo;
@@ -25,7 +25,7 @@ public class Teams extends Module {
    }
 
    public static boolean isSameTeam(Entity player) {
-      if (!Naven.getInstance().getModuleManager().getModule(Teams.class).isEnabled()) {
+      if (!ZenFeiyu.getInstance().getModuleManager().getModule(Teams.class).isEnabled()) {
          return false;
       } else if (player instanceof Player) {
          if (instance.mode.isCurrentMode("Color")) {

@@ -1,6 +1,6 @@
 package shit.zen.utils;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventHandlePacket;
 import io.netty.handler.codec.DecoderException;
 import net.minecraft.network.FriendlyByteBuf;
@@ -18,7 +18,7 @@ public class MixinProtectionUtils {
                try {
                   EventHandlePacket event = new EventHandlePacket((Packet)packet);
                   if (executor.isSameThread()) {
-                     Naven.getInstance().getEventManager().call(event);
+                     ZenFeiyu.getInstance().getEventManager().call(event);
                      if (event.isCancelled()) {
                         return;
                      }

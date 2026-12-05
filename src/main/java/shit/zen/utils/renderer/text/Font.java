@@ -97,7 +97,7 @@ public class Font {
       try {
          Minecraft minecraft = Minecraft.getInstance();
          if (minecraft == null || minecraft.getTextureManager() == null) {
-            System.err.println("[Naven] Cannot register font atlas texture - texture manager unavailable: " + name);
+            System.err.println("[ZenFeiyu] Cannot register font atlas texture - texture manager unavailable: " + name);
             return null;
          }
 
@@ -121,7 +121,7 @@ public class Font {
             image.close();
          }
 
-         System.err.println("[Naven] Failed to register font atlas texture " + name + ": " + var8);
+         System.err.println("[ZenFeiyu] Failed to register font atlas texture " + name + ": " + var8);
          var8.printStackTrace(System.err);
          return null;
       }

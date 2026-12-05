@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventUpdateHeldItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -23,7 +23,7 @@ public class MixinItemInHandRenderer {
    public ItemStack hookMainHand(LocalPlayer player) {
       EventUpdateHeldItem event = new EventUpdateHeldItem(InteractionHand.MAIN_HAND, player.getMainHandItem());
       if (player == Minecraft.getInstance().player) {
-         Naven.getInstance().getEventManager().call(event);
+         ZenFeiyu.getInstance().getEventManager().call(event);
       }
 
       return event.getItem();
@@ -39,7 +39,7 @@ public class MixinItemInHandRenderer {
    public ItemStack hookOffHand(LocalPlayer player) {
       EventUpdateHeldItem event = new EventUpdateHeldItem(InteractionHand.OFF_HAND, player.getOffhandItem());
       if (player == Minecraft.getInstance().player) {
-         Naven.getInstance().getEventManager().call(event);
+         ZenFeiyu.getInstance().getEventManager().call(event);
       }
 
       return event.getItem();

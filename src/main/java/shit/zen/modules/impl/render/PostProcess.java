@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.render;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.modules.Category;
 import shit.zen.modules.Module;
 import shit.zen.modules.ModuleInfo;
@@ -62,7 +62,7 @@ public class PostProcess extends Module {
    }
 
    private static boolean hasMaskConsumers() {
-      ModuleManager modules = Naven.getInstance().getModuleManager();
+      ModuleManager modules = ZenFeiyu.getInstance().getModuleManager();
       return isEnabled(modules, HUD.class)
          || isEnabled(modules, ItemTags.class)
          || isEnabled(modules, NameTags.class)

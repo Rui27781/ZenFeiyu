@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventAttack;
 import shit.zen.events.impl.EventDestroyBlock;
@@ -32,7 +32,7 @@ public class MixinMultiPlayerGameMode {
    public void onSendPacket(ClientPacketListener instance, Packet<?> pPacket) {
       if (pPacket instanceof ServerboundUseItemPacket) {
          EventPositionItem event = new EventPositionItem(pPacket);
-         Naven.getInstance().getEventManager().call(event);
+         ZenFeiyu.getInstance().getEventManager().call(event);
          if (event.isCancelled()) {
             return;
          }
@@ -48,7 +48,7 @@ public class MixinMultiPlayerGameMode {
       at = {@At("HEAD")}
    )
    public void onStartDestroyBlock(BlockPos pLoc, Direction pFace, CallbackInfoReturnable<Boolean> cir) {
-      Naven.getInstance().getEventManager().call(new EventDestroyBlock(pLoc, pFace));
+      ZenFeiyu.getInstance().getEventManager().call(new EventDestroyBlock(pLoc, pFace));
    }
 
    @Inject(
@@ -58,7 +58,7 @@ public class MixinMultiPlayerGameMode {
    )
    public void onAttackPre(Player pPlayer, Entity pTarget, CallbackInfo ci) {
       EventAttack event = new EventAttack(pTarget, EventType.PRE);
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       if (event.isCancelled()) {
          ci.cancel();
       }
@@ -69,6 +69,6 @@ public class MixinMultiPlayerGameMode {
       at = {@At("RETURN")}
    )
    public void onAttackPost(Player pPlayer, Entity pTarget, CallbackInfo ci) {
-      Naven.getInstance().getEventManager().call(new EventAttack(pTarget, EventType.POST));
+      ZenFeiyu.getInstance().getEventManager().call(new EventAttack(pTarget, EventType.POST));
    }
 }

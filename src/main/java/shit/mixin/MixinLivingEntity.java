@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventFallFlying;
 import shit.zen.events.impl.EventJump;
 import shit.zen.events.impl.EventRotationAnimation;
@@ -38,7 +38,7 @@ public abstract class MixinLivingEntity extends Entity {
    )
    private float modifyJumpYaw(LivingEntity entity) {
       EventJump event = new EventJump(entity.getYRot());
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       return event.getYaw();
    }
 
@@ -51,7 +51,7 @@ public abstract class MixinLivingEntity extends Entity {
    )
    private float hookModifyFallFlyingPitch(LivingEntity instance) {
       EventFallFlying event = new EventFallFlying(instance.getXRot());
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       return event.getPitch();
    }
 
@@ -63,13 +63,13 @@ public abstract class MixinLivingEntity extends Entity {
    private void hasEffect(Holder<MobEffect> pEffect, CallbackInfoReturnable<Boolean> cir) {
       LivingEntity thisEntity = (LivingEntity)(Object)this;
       if (thisEntity == Minecraft.getInstance().player) {
-         FullBright fullBright = (FullBright)Naven.getInstance().getModuleManager().getModule(FullBright.class);
+         FullBright fullBright = (FullBright)ZenFeiyu.getInstance().getModuleManager().getModule(FullBright.class);
          if (pEffect.value() == MobEffects.NIGHT_VISION.value() && fullBright.isEnabled()) {
             cir.setReturnValue(true);
             cir.cancel();
          }
 
-         AntiNausea antiNausea = (AntiNausea)Naven.getInstance().getModuleManager().getModule(AntiNausea.class);
+         AntiNausea antiNausea = (AntiNausea)ZenFeiyu.getInstance().getModuleManager().getModule(AntiNausea.class);
          if (pEffect.value() == MobEffects.NAUSEA.value() && antiNausea.isEnabled()) {
             cir.setReturnValue(false);
             cir.cancel();
@@ -87,7 +87,7 @@ public abstract class MixinLivingEntity extends Entity {
    private float modifyHeadYaw(LivingEntity entity) {
       if (entity == Minecraft.getInstance().player) {
          EventRotationAnimation event = new EventRotationAnimation(entity.getYRot(), 0.0F, 0.0F, 0.0F);
-         Naven.getInstance().getEventManager().call(event);
+         ZenFeiyu.getInstance().getEventManager().call(event);
          return event.getYaw();
       } else {
          return entity.getYRot();

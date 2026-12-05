@@ -266,7 +266,7 @@ public class MotionBlur extends Module {
          this.blendScratch.putFloat(this.blendFactor());
          this.blendScratch.flip();
          GpuBuffer writable = RenderSystem.getDevice()
-            .createBuffer(() -> "Naven MotionBlur strength", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, this.blendScratch);
+            .createBuffer(() -> "ZenFeiyu MotionBlur strength", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, this.blendScratch);
          GpuBuffer replaced = uniforms.put(CONFIG_BLOCK, writable);
          if (replaced != null && replaced != writable) {
             replaced.close();

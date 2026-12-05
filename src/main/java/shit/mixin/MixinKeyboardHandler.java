@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventKey;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.input.KeyEvent;
@@ -17,8 +17,8 @@ public class MixinKeyboardHandler {
    )
    private void onKeyPress(long pWindowPointer, int pAction, KeyEvent pEvent, CallbackInfo ci) {
       int key = pEvent.key();
-      if (key != -1 && Naven.getInstance() != null && Naven.getInstance().getEventManager() != null) {
-         Naven.getInstance().getEventManager().call(new EventKey(key, pAction != 0));
+      if (key != -1 && ZenFeiyu.getInstance() != null && ZenFeiyu.getInstance().getEventManager() != null) {
+         ZenFeiyu.getInstance().getEventManager().call(new EventKey(key, pAction != 0));
       }
    }
 }

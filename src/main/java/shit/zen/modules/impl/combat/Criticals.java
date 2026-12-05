@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.combat;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.api.types.Priority;
@@ -62,7 +62,7 @@ public class Criticals extends Module {
          return;
       }
 
-      Aura aura = (Aura)Naven.getInstance().getModuleManager().getModule(Aura.class);
+      Aura aura = (Aura)ZenFeiyu.getInstance().getModuleManager().getModule(Aura.class);
       if (aura == null || !aura.isEnabled()) {
          this.reset();
          return;
@@ -93,7 +93,7 @@ public class Criticals extends Module {
       if (this.cantCrit(Aura.target)) {
          this.reset();
       } else {
-         Aura aura = (Aura)Naven.getInstance().getModuleManager().getModule(Aura.class);
+         Aura aura = (Aura)ZenFeiyu.getInstance().getModuleManager().getModule(Aura.class);
          if (Aura.target != null) {
             if (!this.isNull()
                && mc.player.getDeltaMovement().y < 0.0
@@ -101,8 +101,8 @@ public class Criticals extends Module {
                && aura != null
                && aura.isEnabled()
                && mc.player.distanceTo(Aura.target) <= 3.0F) {
-               if (this.skipTicksOption.getCurrentValue() && Naven.skipTicks <= 0) {
-                  Naven.skipTicks++;
+               if (this.skipTicksOption.getCurrentValue() && ZenFeiyu.skipTicks <= 0) {
+                  ZenFeiyu.skipTicks++;
                   this.usedSkipTicks = true;
                }
             } else if (!this.isNull() && (aura == null || !aura.isEnabled())) {
@@ -131,7 +131,7 @@ public class Criticals extends Module {
          return;
       }
 
-      Aura aura = (Aura)Naven.getInstance().getModuleManager().getModule(Aura.class);
+      Aura aura = (Aura)ZenFeiyu.getInstance().getModuleManager().getModule(Aura.class);
       if (aura != null
          && aura.isEnabled()
          && mc.player.getDeltaMovement().y < 0.0
@@ -189,7 +189,7 @@ public class Criticals extends Module {
 
    private void reset() {
       if (this.usedSkipTicks) {
-         Naven.skipTicks = 0;
+         ZenFeiyu.skipTicks = 0;
          this.usedSkipTicks = false;
       }
    }

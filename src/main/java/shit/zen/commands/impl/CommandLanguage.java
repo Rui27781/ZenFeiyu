@@ -1,6 +1,6 @@
 package shit.zen.commands.impl;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.commands.Command;
 import shit.zen.commands.CommandInfo;
 import shit.zen.events.api.EventTarget;
@@ -17,12 +17,12 @@ import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
 public class CommandLanguage extends Command {
    @Override
    public void onCommand(String[] args) {
-      Naven.getInstance().getEventManager().register(new Object() {
+      ZenFeiyu.getInstance().getEventManager().register(new Object() {
          @EventTarget
          public void onMotion(EventMotion e) {
             if (e.getType() == EventType.PRE) {
                Minecraft.getInstance().setScreen(new LanguageSelectScreen(null, Minecraft.getInstance().options, Minecraft.getInstance().getLanguageManager()));
-               Naven.getInstance().getEventManager().unregister(this);
+               ZenFeiyu.getInstance().getEventManager().unregister(this);
             }
          }
       });

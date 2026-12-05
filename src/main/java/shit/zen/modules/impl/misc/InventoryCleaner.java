@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.misc;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventMotion;
@@ -245,27 +245,27 @@ public class InventoryCleaner extends Module {
    private boolean inventoryOpen = false;
 
    public static int getMaxBlockSize() {
-      return (int)((InventoryCleaner)Naven.getInstance().getModuleManager().getModule(InventoryCleaner.class)).maxBlockSize.getCurrentValue();
+      return (int)((InventoryCleaner)ZenFeiyu.getInstance().getModuleManager().getModule(InventoryCleaner.class)).maxBlockSize.getCurrentValue();
    }
 
    public static boolean shouldKeepProjectile() {
-      return ((InventoryCleaner)Naven.getInstance().getModuleManager().getModule(InventoryCleaner.class)).keepProjectile.getCurrentValue();
+      return ((InventoryCleaner)ZenFeiyu.getInstance().getModuleManager().getModule(InventoryCleaner.class)).keepProjectile.getCurrentValue();
    }
 
    public static int getMaxProjectileSize() {
-      return (int)((InventoryCleaner)Naven.getInstance().getModuleManager().getModule(InventoryCleaner.class)).maxProjectileSize.getCurrentValue();
+      return (int)((InventoryCleaner)ZenFeiyu.getInstance().getModuleManager().getModule(InventoryCleaner.class)).maxProjectileSize.getCurrentValue();
    }
 
    public static int getMaxArrowSize() {
-      return (int)((InventoryCleaner)Naven.getInstance().getModuleManager().getModule(InventoryCleaner.class)).maxArrowSize.getCurrentValue();
+      return (int)((InventoryCleaner)ZenFeiyu.getInstance().getModuleManager().getModule(InventoryCleaner.class)).maxArrowSize.getCurrentValue();
    }
 
    public static int getWaterBucketCount() {
-      return (int)((InventoryCleaner)Naven.getInstance().getModuleManager().getModule(InventoryCleaner.class)).waterBucketCount.getCurrentValue();
+      return (int)((InventoryCleaner)ZenFeiyu.getInstance().getModuleManager().getModule(InventoryCleaner.class)).waterBucketCount.getCurrentValue();
    }
 
    public static int getLavaBucketCount() {
-      return (int)((InventoryCleaner)Naven.getInstance().getModuleManager().getModule(InventoryCleaner.class)).lavaBucketCount.getCurrentValue();
+      return (int)((InventoryCleaner)ZenFeiyu.getInstance().getModuleManager().getModule(InventoryCleaner.class)).lavaBucketCount.getCurrentValue();
    }
 
    public boolean isItemUseful(ItemStack stack) {
@@ -407,7 +407,7 @@ public class InventoryCleaner extends Module {
       }
 
       boolean physicallyDown = InputConstants.isKeyDown(mc.getWindow(), mc.options.keySprint.getKey().getValue());
-      boolean autoSprint = Naven.getInstance().getModuleManager().getModule(Sprint.class).isEnabled();
+      boolean autoSprint = ZenFeiyu.getInstance().getModuleManager().getModule(Sprint.class).isEnabled();
       mc.options.keySprint.setDown(physicallyDown || autoSprint);
       if (physicallyDown || autoSprint) {
          mc.player.setSprinting(true);
@@ -454,7 +454,7 @@ public class InventoryCleaner extends Module {
          return true;
       }
 
-      if (Naven.getInstance().getModuleManager().getModule(Scaffold.class).isEnabled()) {
+      if (ZenFeiyu.getInstance().getModuleManager().getModule(Scaffold.class).isEnabled()) {
          return true;
       }
 
@@ -755,7 +755,7 @@ public class InventoryCleaner extends Module {
          return;
       }
 
-      InventoryCleaner inventory = (InventoryCleaner)Naven.getInstance().getModuleManager().getModule(InventoryCleaner.class);
+      InventoryCleaner inventory = (InventoryCleaner)ZenFeiyu.getInstance().getModuleManager().getModule(InventoryCleaner.class);
       if (!inventory.isEnabled() || inventory.inventoryOnly.getCurrentValue()) {
          return;
       }
@@ -786,7 +786,7 @@ public class InventoryCleaner extends Module {
             Notification notification = new Notification(
                NotificationLevel.ERROR, "Duplicate slot config in Inventory Manager! Please check your config!", 8000L
             );
-            Naven.getInstance().getNotificationManager().addNotification(notification);
+            ZenFeiyu.getInstance().getNotificationManager().addNotification(notification);
             this.toggle();
             return;
          }

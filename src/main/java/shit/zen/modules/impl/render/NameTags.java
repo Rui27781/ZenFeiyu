@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.render;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventMotion;
@@ -376,7 +376,7 @@ public class NameTags extends Module {
                 Vector2f position = entry.getValue();
                 String name = living.getName().getString();
                 String displayName = name.replace(mc.player.getName().getString(), "§dHidden§7");
-                ClientFriend clientFriend = (ClientFriend)Naven.getInstance().getModuleManager().getModule(ClientFriend.class);
+                ClientFriend clientFriend = (ClientFriend)ZenFeiyu.getInstance().getModuleManager().getModule(ClientFriend.class);
                 boolean clientFriendEnabled = clientFriend != null && clientFriend.isEnabled();
 
                 float scale = this.scale.getCurrentValue();
@@ -585,7 +585,7 @@ public class NameTags extends Module {
                 Vector2f position = entry.getValue();
                 String name = living.getName().getString();
                 String displayName = name.replace(mc.player.getName().getString(), "§dHidden§7");
-                ClientFriend clientFriend = (ClientFriend)Naven.getInstance().getModuleManager().getModule(ClientFriend.class);
+                ClientFriend clientFriend = (ClientFriend)ZenFeiyu.getInstance().getModuleManager().getModule(ClientFriend.class);
                 boolean clientFriendEnabled = clientFriend != null && clientFriend.isEnabled();
 
                 String text = "";

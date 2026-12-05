@@ -1,6 +1,6 @@
 package shit.zen.modules;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.impl.EventKey;
 import shit.zen.events.impl.EventMouseClick;
@@ -83,7 +83,7 @@ public class ModuleManager {
          throw new RuntimeException(var2);
       }
 
-      Naven.getInstance().getEventManager().register(this);
+      ZenFeiyu.getInstance().getEventManager().register(this);
    }
 
    private void initModules() {

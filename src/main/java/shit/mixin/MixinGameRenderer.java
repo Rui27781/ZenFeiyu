@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventRender;
 import shit.zen.events.impl.EventRender2D;
 import shit.zen.events.impl.EventRenderAfterWorld;
@@ -49,8 +49,8 @@ public class MixinGameRenderer {
       PoseStack stack = new PoseStack();
       Quaternionf rotation = this.mainCamera.rotation().conjugate(new Quaternionf());
       stack.mulPose(new Matrix4f().rotation(rotation));
-      Naven.getInstance().getEventManager().call(new EventRender(deltaTracker.getGameTimeDeltaPartialTick(true), stack));
-      Naven.getInstance().getEventManager().call(new EventRenderAfterWorld());
+      ZenFeiyu.getInstance().getEventManager().call(new EventRender(deltaTracker.getGameTimeDeltaPartialTick(true), stack));
+      ZenFeiyu.getInstance().getEventManager().call(new EventRenderAfterWorld());
    }
 
    @Inject(
@@ -59,7 +59,7 @@ public class MixinGameRenderer {
       cancellable = true
    )
    private static void getNightVisionScale(LivingEntity pLivingEntity, float pNanoTime, CallbackInfoReturnable<Float> cir) {
-      FullBright module = (FullBright)Naven.getInstance().getModuleManager().getModule(FullBright.class);
+      FullBright module = (FullBright)ZenFeiyu.getInstance().getModuleManager().getModule(FullBright.class);
       if (module.isEnabled()) {
          cir.setReturnValue(module.brightness.getCurrentValue());
          cir.cancel();
@@ -77,10 +77,10 @@ public class MixinGameRenderer {
 
       GuiGraphics guiGraphics = new GuiGraphics(this.minecraft, this.guiRenderState, 0, 0);
       PoseStack stack = new PoseStack();
-      Naven.getInstance().getEventManager().call(new EventRender2D(stack, guiGraphics));
+      ZenFeiyu.getInstance().getEventManager().call(new EventRender2D(stack, guiGraphics));
 
       if (renderLevel) {
-         PostProcess postProcess = (PostProcess)Naven.getInstance().getModuleManager().getModule(PostProcess.class);
+         PostProcess postProcess = (PostProcess)ZenFeiyu.getInstance().getModuleManager().getModule(PostProcess.class);
          if (postProcess != null && postProcess.isEnabled()) {
             postProcess.applyHudPostProcess(stack);
          }
@@ -91,7 +91,7 @@ public class MixinGameRenderer {
       at = {@At("TAIL")}
    )
    private void navenMotionBlurTail(DeltaTracker deltaTracker, boolean renderLevel, CallbackInfo ci) {
-      MotionBlur module = (MotionBlur)Naven.getInstance().getModuleManager().getModule(MotionBlur.class);
+      MotionBlur module = (MotionBlur)ZenFeiyu.getInstance().getModuleManager().getModule(MotionBlur.class);
       if (module != null) {
          module.applyMotionBlur(renderLevel);
       }
@@ -101,7 +101,7 @@ public class MixinGameRenderer {
       cancellable = true
    )
    private void bobHurt(PoseStack pMatrixStack, float pPartialTicks, CallbackInfo ci) {
-      NoHurtCam module = (NoHurtCam)Naven.getInstance().getModuleManager().getModule(NoHurtCam.class);
+      NoHurtCam module = (NoHurtCam)ZenFeiyu.getInstance().getModuleManager().getModule(NoHurtCam.class);
       if (module.isEnabled()) {
          ci.cancel();
       }

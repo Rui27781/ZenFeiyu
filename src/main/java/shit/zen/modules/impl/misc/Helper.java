@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.misc;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventClick;
@@ -850,7 +850,7 @@ public class Helper extends Module {
    }
 
    private boolean shouldYieldToAutoMLG() {
-      AutoMLG autoMLG = (AutoMLG)Naven.getInstance().getModuleManager().getModule(AutoMLG.class);
+      AutoMLG autoMLG = (AutoMLG)ZenFeiyu.getInstance().getModuleManager().getModule(AutoMLG.class);
       return autoMLG != null && autoMLG.isEnabled() && autoMLG.rotation;
    }
 

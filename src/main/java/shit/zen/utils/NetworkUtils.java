@@ -1,6 +1,6 @@
 package shit.zen.utils;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventGlobalPacket;
@@ -36,7 +36,7 @@ public class NetworkUtils {
    public void onMotion(EventMotion e) {
       if (e.getType() == EventType.PRE) {
          if (isServerLag()) {
-            Naven.getInstance().getNotificationManager().addNotification(lagging);
+            ZenFeiyu.getInstance().getNotificationManager().addNotification(lagging);
             lagging.setCreateTime(System.currentTimeMillis());
             lagging.setLevel(NotificationLevel.WARNING);
             totalTime = Math.round(timer.getLastDelay());
@@ -74,7 +74,7 @@ public class NetworkUtils {
       if (!e.isCancelled()) {
          Packet<?> packet = e.getPacket();
          EventPacket event = new EventPacket(e.getType(), packet);
-         Naven.getInstance().getEventManager().call(event);
+         ZenFeiyu.getInstance().getEventManager().call(event);
          if (event.isCancelled()) {
             e.setCancelled(true);
          }

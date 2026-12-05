@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.combat;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventMotion;
@@ -49,7 +49,7 @@ public class AntiBots extends Module {
       .getFloatValue();
 
    public static boolean isBedWarsBot(Entity entity) {
-      AntiBots module = (AntiBots)Naven.getInstance().getModuleManager().getModule(AntiBots.class);
+      AntiBots module = (AntiBots)ZenFeiyu.getInstance().getModuleManager().getModule(AntiBots.class);
       if (module.respawnTimeValue.getCurrentValue() < 1.0F) {
          return false;
       } else {

@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventMouseClick;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.input.MouseButtonInfo;
@@ -20,6 +20,6 @@ public class MixinMouseHandler {
    )
    private void onPress(long window, MouseButtonInfo buttonInfo, int action, CallbackInfo ci) {
       EventMouseClick event = new EventMouseClick(buttonInfo.button(), action == 0);
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
    }
 }

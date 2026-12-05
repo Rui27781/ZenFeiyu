@@ -1,6 +1,6 @@
 package shit.zen.files.impl;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.exceptions.NoSuchModuleException;
 import shit.zen.files.ClientFile;
 import shit.zen.modules.Module;
@@ -21,7 +21,7 @@ public class ModuleFile extends ClientFile {
 
    @Override
    public void read(BufferedReader reader) throws IOException {
-      ModuleManager moduleManager = Naven.getInstance().getModuleManager();
+      ModuleManager moduleManager = ZenFeiyu.getInstance().getModuleManager();
 
       String line;
       while ((line = reader.readLine()) != null) {
@@ -46,7 +46,7 @@ public class ModuleFile extends ClientFile {
 
    @Override
    public void save(BufferedWriter writer) throws IOException {
-      ModuleManager moduleManager = Naven.getInstance().getModuleManager();
+      ModuleManager moduleManager = ZenFeiyu.getInstance().getModuleManager();
 
       for (Module module : new ArrayList<>(moduleManager.getModules())) {
          writer.write(String.format("%s:%d:%s\n", module.getName(), module.getKey(), module.isEnabled()));

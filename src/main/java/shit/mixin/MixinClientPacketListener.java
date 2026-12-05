@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventServerSetPosition;
 import shit.zen.utils.HttpUtils;
 import java.io.IOException;
@@ -27,7 +27,7 @@ public class MixinClientPacketListener {
    )
    public void onSendPacket(Connection instance, Packet<?> pPacket) {
       EventServerSetPosition event = new EventServerSetPosition(pPacket);
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       instance.send(event.getPacket());
    }
 

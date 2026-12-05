@@ -7,7 +7,7 @@ displayName="ZenFeiyu"
 authors="Shirona1337"
 description='''Open sourced zen client'''
 [[mixins]]
-config="Naven-Modern.mixins.json"
+config="zenfeiyu.mixins.json"
 
 [[dependencies.hey]]
 modId="neoforge"

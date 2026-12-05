@@ -26,10 +26,10 @@ import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import net.neoforged.neoforge.common.NeoForge;
 
-public class Naven {
-   public static final String CLIENT_NAME = "Naven-Modern";
-   public static final String CLIENT_DISPLAY_NAME = "Naven";
-   private static Naven instance;
+public class ZenFeiyu {
+   public static final String CLIENT_NAME = "ZenFeiyu-Modern";
+   public static final String CLIENT_DISPLAY_NAME = "ZenFeiyu";
+   private static ZenFeiyu instance;
    private final EventManager eventManager;
    private final EventWrapper eventWrapper;
    private final ValueManager valueManager;
@@ -43,8 +43,8 @@ public class Naven {
    public static int skipTicks = 0;
    public static Queue<Runnable> skipTasks = new ConcurrentLinkedQueue<>();
 
-   private Naven() {
-      System.out.println("Naven Init");
+   private ZenFeiyu() {
+      System.out.println("ZenFeiyu Init");
       instance = this;
       this.eventManager = new EventManager();
       try {
@@ -76,7 +76,7 @@ public class Naven {
 
    public static void modRegister() {
       try {
-         new Naven();
+         new ZenFeiyu();
       } catch (Exception var1) {
          System.err.println("Failed to load client");
          var1.printStackTrace(System.err);
@@ -96,7 +96,7 @@ public class Naven {
       }
    }
 
-   public static Naven getInstance() {
+   public static ZenFeiyu getInstance() {
       return instance;
    }
 

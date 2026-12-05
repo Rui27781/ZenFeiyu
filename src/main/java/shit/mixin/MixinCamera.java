@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.modules.impl.render.ViewClip;
 import net.minecraft.client.Camera;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,8 +16,8 @@ public class MixinCamera {
       cancellable = true
    )
    private void getMaxZoom(float pStartingDistance, CallbackInfoReturnable<Float> cir) {
-      if (Naven.getInstance() != null && Naven.getInstance().getModuleManager() != null) {
-         ViewClip module = (ViewClip)Naven.getInstance().getModuleManager().getModule(ViewClip.class);
+      if (ZenFeiyu.getInstance() != null && ZenFeiyu.getInstance().getModuleManager() != null) {
+         ViewClip module = (ViewClip)ZenFeiyu.getInstance().getModuleManager().getModule(ViewClip.class);
          if (module.isEnabled()) {
             cir.setReturnValue((float)((double)pStartingDistance * (double)module.scale.getCurrentValue() * (double)module.personViewAnimation.value / 100.0));
             cir.cancel();

@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventRayTrace;
 import shit.zen.events.impl.EventStrafe;
 import shit.zen.events.impl.EventStuckInBlock;
@@ -42,7 +42,7 @@ public abstract class MixinEntity {
       Entity thisEntity = (Entity)(Object)this;
       if (thisEntity == Minecraft.getInstance().player) {
          EventRayTrace lookEvent = new EventRayTrace(thisEntity, yaw, pitch);
-         Naven.getInstance().getEventManager().call(lookEvent);
+         ZenFeiyu.getInstance().getEventManager().call(lookEvent);
          yaw = lookEvent.yaw;
          pitch = lookEvent.pitch;
          cir.setReturnValue(this.calculateViewVector(pitch, yaw));
@@ -60,7 +60,7 @@ public abstract class MixinEntity {
    )
    private float modifyYaw(float yaw) {
       EventStrafe strafe = new EventStrafe(yaw);
-      Naven.getInstance().getEventManager().call(strafe);
+      ZenFeiyu.getInstance().getEventManager().call(strafe);
       return strafe.getYaw();
    }
 
@@ -72,7 +72,7 @@ public abstract class MixinEntity {
       Entity thisEntity = (Entity)(Object)this;
       if (Minecraft.getInstance().player == thisEntity) {
          EventStuckInBlock event = new EventStuckInBlock(pState, pMotionMultiplier);
-         Naven.getInstance().getEventManager().call(event);
+         ZenFeiyu.getInstance().getEventManager().call(event);
          if (event.isCancelled()) {
             this.stuckSpeedMultiplier = Vec3.ZERO;
             return;

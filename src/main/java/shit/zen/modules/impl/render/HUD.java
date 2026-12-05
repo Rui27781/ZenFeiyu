@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.render;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.Version;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
@@ -126,7 +126,7 @@ public class HUD extends Module {
    @EventTarget
    public void notification(EventRender2D e) {
       if (this.notification.getCurrentValue()) {
-         Naven.getInstance().getNotificationManager().onRender(e);
+         ZenFeiyu.getInstance().getNotificationManager().onRender(e);
       }
    }
 
@@ -135,7 +135,7 @@ public class HUD extends Module {
       boolean blurOrGlow = e.getType() == EventType.BLUR || e.getType() == EventType.SHADOW || e.getType() == EventType.GLOW;
 
       if (this.notification.getCurrentValue() && blurOrGlow) {
-         Naven.getInstance().getNotificationManager().onRenderShadow(e);
+         ZenFeiyu.getInstance().getNotificationManager().onRenderShadow(e);
       }
 
       if (!blurOrGlow) {
@@ -158,7 +158,7 @@ public class HUD extends Module {
       GuiGraphics guiGraphics = e.getGuiGraphics();
       CustomTextRenderer font = Fonts.opensans;
       if (this.waterMark.getCurrentValue()) {
-         String text = "Naven | " + Version.getVersion() + " | Huty | " + mc.getFps() + " FPS | " + format.format(new Date());
+         String text = "ZenFeiyu | " + Version.getVersion() + " | Huty | " + mc.getFps() + " FPS | " + format.format(new Date());
          this.width = font.getWidth(text, (double)this.watermarkSize.getCurrentValue()) + 14.0F;
          this.watermarkHeight = (float)font.getHeight(true, (double)this.watermarkSize.getCurrentValue());
          StencilUtils.write(false);
@@ -172,7 +172,7 @@ public class HUD extends Module {
 
       this.blurMatrices.clear();
       if (this.arrayList.getCurrentValue()) {
-         ModuleManager moduleManager = Naven.getInstance().getModuleManager();
+         ModuleManager moduleManager = ZenFeiyu.getInstance().getModuleManager();
          if (update || this.renderModules == null) {
             this.renderModules = new ArrayList<>(moduleManager.getModules());
             if (this.hideRenderModules.getCurrentValue()) {

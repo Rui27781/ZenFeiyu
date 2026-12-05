@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.combat;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventClick;
@@ -255,7 +255,7 @@ public class Aura extends Module {
    public void onMotion(EventRunTicks event) {
       if (event.getType() == EventType.PRE && mc.player != null) {
          if (mc.screen instanceof AbstractContainerScreen
-            || Naven.getInstance().getModuleManager().getModule(Stuck.class).isEnabled()
+            || ZenFeiyu.getInstance().getModuleManager().getModule(Stuck.class).isEnabled()
             || InventoryUtils.shouldDisableFeatures()) {
             target = null;
             aimingTarget = null;
@@ -321,9 +321,9 @@ public class Aura extends Module {
    public void onClick(EventClick e) {
       if (mc.player.getUseItem().isEmpty()
          && mc.screen == null
-         && Naven.skipTasks.isEmpty()
+         && ZenFeiyu.skipTasks.isEmpty()
          && !NetworkUtils.isServerLag()
-         && !Naven.getInstance().getModuleManager().getModule(Blink.class).isEnabled()) {
+         && !ZenFeiyu.getInstance().getModuleManager().getModule(Blink.class).isEnabled()) {
          while (this.attacks >= 1.0F) {
             this.doAttack();
             this.attacks--;
@@ -383,7 +383,7 @@ public class Aura extends Module {
          if (living instanceof BlinkingPlayer) {
             return false;
          } else {
-            AntiBots module = (AntiBots)Naven.getInstance().getModuleManager().getModule(AntiBots.class);
+            AntiBots module = (AntiBots)ZenFeiyu.getInstance().getModuleManager().getModule(AntiBots.class);
             if (module == null || !module.isEnabled() || !AntiBots.isBot(entity) && !AntiBots.isBedWarsBot(entity)) {
                if (Teams.isSameTeam(living)) {
                   return false;

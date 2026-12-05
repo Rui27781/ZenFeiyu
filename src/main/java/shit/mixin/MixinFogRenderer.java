@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.modules.impl.render.AntiBlindness;
 import net.minecraft.client.renderer.fog.environment.BlindnessFogEnvironment;
 import net.minecraft.client.renderer.fog.environment.MobEffectFogEnvironment;
@@ -20,7 +20,7 @@ public class MixinFogRenderer {
    )
    private void naven$isApplicable(FogType fogType, Entity entity, CallbackInfoReturnable<Boolean> cir) {
       if ((Object)this instanceof BlindnessFogEnvironment
-         && Naven.getInstance().getModuleManager().getModule(AntiBlindness.class).isEnabled()) {
+         && ZenFeiyu.getInstance().getModuleManager().getModule(AntiBlindness.class).isEnabled()) {
          cir.setReturnValue(false);
       }
    }

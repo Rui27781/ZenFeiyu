@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.combat;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.impl.EventUpdate;
 import shit.zen.events.impl.EventUpdateHeldItem;
@@ -105,15 +105,15 @@ public class AutoThrow extends Module {
          return;
       }
 
-      Scaffold scaffold = (Scaffold)Naven.getInstance().getModuleManager().getModule(Scaffold.class);
-      Stuck stuck = (Stuck)Naven.getInstance().getModuleManager().getModule(Stuck.class);
-      Blink blink = (Blink)Naven.getInstance().getModuleManager().getModule(Blink.class);
-      AutoMLG autoMLG = (AutoMLG)Naven.getInstance().getModuleManager().getModule(AutoMLG.class);
-      LongJump longJump = (LongJump)Naven.getInstance().getModuleManager().getModule(LongJump.class);
-      AttackCrystal attackCrystal = (AttackCrystal)Naven.getInstance().getModuleManager().getModule(AttackCrystal.class);
-      Aura aura = (Aura)Naven.getInstance().getModuleManager().getModule(Aura.class);
-      Helper helper = (Helper)Naven.getInstance().getModuleManager().getModule(Helper.class);
-      PearlPrediction pearlPrediction = (PearlPrediction)Naven.getInstance().getModuleManager().getModule(PearlPrediction.class);
+      Scaffold scaffold = (Scaffold)ZenFeiyu.getInstance().getModuleManager().getModule(Scaffold.class);
+      Stuck stuck = (Stuck)ZenFeiyu.getInstance().getModuleManager().getModule(Stuck.class);
+      Blink blink = (Blink)ZenFeiyu.getInstance().getModuleManager().getModule(Blink.class);
+      AutoMLG autoMLG = (AutoMLG)ZenFeiyu.getInstance().getModuleManager().getModule(AutoMLG.class);
+      LongJump longJump = (LongJump)ZenFeiyu.getInstance().getModuleManager().getModule(LongJump.class);
+      AttackCrystal attackCrystal = (AttackCrystal)ZenFeiyu.getInstance().getModuleManager().getModule(AttackCrystal.class);
+      Aura aura = (Aura)ZenFeiyu.getInstance().getModuleManager().getModule(Aura.class);
+      Helper helper = (Helper)ZenFeiyu.getInstance().getModuleManager().getModule(Helper.class);
+      PearlPrediction pearlPrediction = (PearlPrediction)ZenFeiyu.getInstance().getModuleManager().getModule(PearlPrediction.class);
       if (scaffold != null && scaffold.isEnabled() || stuck != null && stuck.isEnabled() || blink != null && blink.isEnabled()) {
          this.cancelThrow(false);
          return;

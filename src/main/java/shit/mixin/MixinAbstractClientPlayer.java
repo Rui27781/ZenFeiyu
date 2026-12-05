@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventUpdateFoV;
 import net.minecraft.client.player.AbstractClientPlayer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,7 +18,7 @@ public abstract class MixinAbstractClientPlayer {
    private void hookFoV(CallbackInfoReturnable<Float> cir) {
       Float returnValue = (Float)cir.getReturnValue();
       EventUpdateFoV event = new EventUpdateFoV(returnValue);
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       cir.setReturnValue(event.getFov());
    }
 }

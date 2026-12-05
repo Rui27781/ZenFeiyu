@@ -1,6 +1,6 @@
 package shit.zen.modules;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.modules.impl.render.ClickGUIModule;
 import shit.zen.modules.impl.render.HUD;
 import shit.zen.ui.notification.Notification;
@@ -65,7 +65,7 @@ public class Module extends HasValue {
          this.category = moduleInfo.category();
          super.setName(this.name);
          this.setPrettyName();
-         Naven.getInstance().getHasValueManager().registerHasValue(this);
+         ZenFeiyu.getInstance().getHasValueManager().registerHasValue(this);
       }
    }
 
@@ -77,13 +77,13 @@ public class Module extends HasValue {
 
    public void setEnabled(boolean enabled) {
       try {
-         Naven naven = Naven.getInstance();
+         ZenFeiyu naven = ZenFeiyu.getInstance();
          if (enabled) {
             this.enabled = true;
             naven.getEventManager().register(this);
             this.onEnable();
             if (!(this instanceof ClickGUIModule)) {
-               HUD module = (HUD)Naven.getInstance().getModuleManager().getModule(HUD.class);
+               HUD module = (HUD)ZenFeiyu.getInstance().getModuleManager().getModule(HUD.class);
                if (module.moduleToggleSound.getCurrentValue()) {
                   mc.player.playSound(SoundEvents.WOODEN_BUTTON_CLICK_ON, 0.5F, 1.3F);
                }
@@ -96,7 +96,7 @@ public class Module extends HasValue {
             naven.getEventManager().unregister(this);
             this.onDisable();
             if (!(this instanceof ClickGUIModule)) {
-               HUD module = (HUD)Naven.getInstance().getModuleManager().getModule(HUD.class);
+               HUD module = (HUD)ZenFeiyu.getInstance().getModuleManager().getModule(HUD.class);
                if (module.moduleToggleSound.getCurrentValue()) {
                   mc.player.playSound(SoundEvents.WOODEN_BUTTON_CLICK_OFF, 0.5F, 0.8F);
                }

@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.misc;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.modules.Category;
 import shit.zen.modules.Module;
 import shit.zen.modules.ModuleInfo;
@@ -20,6 +20,6 @@ public class ClientFriend extends Module {
    public void onDisable() {
       attackTimer.reset();
       Notification notification = new Notification(NotificationLevel.INFO, "You can attack other players after 15 seconds.", 15000L);
-      Naven.getInstance().getNotificationManager().addNotification(notification);
+      ZenFeiyu.getInstance().getNotificationManager().addNotification(notification);
    }
 }

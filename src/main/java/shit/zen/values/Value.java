@@ -1,6 +1,6 @@
 package shit.zen.values;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.exceptions.BadValueTypeException;
 import shit.zen.values.impl.BooleanValue;
 import shit.zen.values.impl.FloatValue;
@@ -17,7 +17,7 @@ public abstract class Value {
       this.key = key;
       this.name = name;
       this.visibility = visibility;
-      Naven.getInstance().getValueManager().addValue(this);
+      ZenFeiyu.getInstance().getValueManager().addValue(this);
    }
 
    public abstract ValueType getValueType();

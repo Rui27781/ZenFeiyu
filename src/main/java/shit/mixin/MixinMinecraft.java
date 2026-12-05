@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventClick;
 import shit.zen.events.impl.EventRunTicks;
@@ -33,7 +33,7 @@ public class MixinMinecraft {
       at = {@At("TAIL")}
    )
    private void onInit(CallbackInfo info) {
-      Naven.modRegister();
+      ZenFeiyu.modRegister();
    }
 
    @Inject(
@@ -65,8 +65,8 @@ public class MixinMinecraft {
       remap = false
    )
    private void shutdown(CallbackInfo ci) {
-      if (Naven.getInstance() != null && Naven.getInstance().getEventManager() != null) {
-         Naven.getInstance().getEventManager().call(new EventShutdown());
+      if (ZenFeiyu.getInstance() != null && ZenFeiyu.getInstance().getEventManager() != null) {
+         ZenFeiyu.getInstance().getEventManager().call(new EventShutdown());
       }
    }
 
@@ -75,8 +75,8 @@ public class MixinMinecraft {
       at = {@At("HEAD")}
    )
    private void tickPre(CallbackInfo ci) {
-      if (Naven.getInstance() != null && Naven.getInstance().getEventManager() != null) {
-         Naven.getInstance().getEventManager().call(new EventRunTicks(EventType.PRE));
+      if (ZenFeiyu.getInstance() != null && ZenFeiyu.getInstance().getEventManager() != null) {
+         ZenFeiyu.getInstance().getEventManager().call(new EventRunTicks(EventType.PRE));
       }
    }
 
@@ -85,8 +85,8 @@ public class MixinMinecraft {
       at = {@At("TAIL")}
    )
    private void tickPost(CallbackInfo ci) {
-      if (Naven.getInstance() != null && Naven.getInstance().getEventManager() != null) {
-         Naven.getInstance().getEventManager().call(new EventRunTicks(EventType.POST));
+      if (ZenFeiyu.getInstance() != null && ZenFeiyu.getInstance().getEventManager() != null) {
+         ZenFeiyu.getInstance().getEventManager().call(new EventRunTicks(EventType.POST));
       }
    }
 
@@ -123,9 +123,9 @@ public class MixinMinecraft {
       cancellable = true
    )
    private void clickEvent(CallbackInfo ci) {
-      if (Naven.getInstance() != null && Naven.getInstance().getEventManager() != null) {
+      if (ZenFeiyu.getInstance() != null && ZenFeiyu.getInstance().getEventManager() != null) {
          EventClick event = new EventClick();
-         Naven.getInstance().getEventManager().call(event);
+         ZenFeiyu.getInstance().getEventManager().call(event);
          if (event.isCancelled()) {
             ci.cancel();
          }

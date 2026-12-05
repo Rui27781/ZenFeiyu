@@ -1,6 +1,6 @@
 package shit.zen.utils;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventClientChat;
@@ -14,7 +14,7 @@ public class EventWrapper {
    @SubscribeEvent
    public void onClientChat(ClientChatEvent e) {
       EventClientChat event = new EventClientChat(e.getMessage());
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       if (event.isCancelled()) {
          e.setCanceled(true);
       }
@@ -23,7 +23,7 @@ public class EventWrapper {
    @EventTarget
    public void onMotion(EventMotion e) {
       if (e.getType() == EventType.PRE && Minecraft.getInstance().player.tickCount <= 1) {
-         Naven.getInstance().getEventManager().call(new EventRespawn());
+         ZenFeiyu.getInstance().getEventManager().call(new EventRespawn());
       }
    }
 }

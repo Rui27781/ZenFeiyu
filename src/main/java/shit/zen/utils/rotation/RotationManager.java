@@ -1,6 +1,6 @@
 package shit.zen.utils.rotation;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventAttackYaw;
@@ -50,14 +50,14 @@ public class RotationManager {
    @EventTarget(4)
    public void updateGlobalYaw(EventRunTicks e) {
       if (e.getType() == EventType.PRE && mc.player != null) {
-         Aura aura = (Aura)Naven.getInstance().getModuleManager().getModule(Aura.class);
-         Scaffold scaffold = (Scaffold)Naven.getInstance().getModuleManager().getModule(Scaffold.class);
-         AttackCrystal attackCrystal = (AttackCrystal)Naven.getInstance().getModuleManager().getModule(AttackCrystal.class);
-         AutoMLG autoMLG = (AutoMLG)Naven.getInstance().getModuleManager().getModule(AutoMLG.class);
-         AimAssist aimAssist = (AimAssist)Naven.getInstance().getModuleManager().getModule(AimAssist.class);
-         LongJump longJump = (LongJump)Naven.getInstance().getModuleManager().getModule(LongJump.class);
-         AutoThrow autoThrow = (AutoThrow)Naven.getInstance().getModuleManager().getModule(AutoThrow.class);
-         Helper helper = (Helper)Naven.getInstance().getModuleManager().getModule(Helper.class);
+         Aura aura = (Aura)ZenFeiyu.getInstance().getModuleManager().getModule(Aura.class);
+         Scaffold scaffold = (Scaffold)ZenFeiyu.getInstance().getModuleManager().getModule(Scaffold.class);
+         AttackCrystal attackCrystal = (AttackCrystal)ZenFeiyu.getInstance().getModuleManager().getModule(AttackCrystal.class);
+         AutoMLG autoMLG = (AutoMLG)ZenFeiyu.getInstance().getModuleManager().getModule(AutoMLG.class);
+         AimAssist aimAssist = (AimAssist)ZenFeiyu.getInstance().getModuleManager().getModule(AimAssist.class);
+         LongJump longJump = (LongJump)ZenFeiyu.getInstance().getModuleManager().getModule(LongJump.class);
+         AutoThrow autoThrow = (AutoThrow)ZenFeiyu.getInstance().getModuleManager().getModule(AutoThrow.class);
+         Helper helper = (Helper)ZenFeiyu.getInstance().getModuleManager().getModule(Helper.class);
          active = true;
          if (autoMLG.isEnabled() && autoMLG.rots != null) {
             setRotations(new Vector2f(autoMLG.rots.x, autoMLG.rots.y));

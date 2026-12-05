@@ -1,6 +1,6 @@
 package shit.zen.modules.impl.combat;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventRunTicks;
@@ -114,7 +114,7 @@ public class AimAssist extends Module {
          if (living instanceof BlinkingPlayer) {
             return false;
          } else {
-            AntiBots module = (AntiBots)Naven.getInstance().getModuleManager().getModule(AntiBots.class);
+            AntiBots module = (AntiBots)ZenFeiyu.getInstance().getModuleManager().getModule(AntiBots.class);
             if (module == null || !module.isEnabled() || !AntiBots.isBot(entity) && !AntiBots.isBedWarsBot(entity)) {
                if (Teams.isSameTeam(living)) {
                   return false;

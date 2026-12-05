@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.impl.EventHandlePacket;
 import net.minecraft.network.PacketListener;
 import net.minecraft.network.PacketProcessor;
@@ -34,7 +34,7 @@ public class MixinPacketThreadUtils {
             if (listener.isAcceptingMessages()) {
                try {
                   EventHandlePacket event = new EventHandlePacket((Packet)packet);
-                  Naven.getInstance().getEventManager().call(event);
+                  ZenFeiyu.getInstance().getEventManager().call(event);
                   if (!event.isCancelled()) {
                      packet.handle(listener);
                   }

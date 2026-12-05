@@ -1,6 +1,6 @@
 package shit.zen.files.impl;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.files.ClientFile;
 import shit.zen.values.HasValue;
 import shit.zen.values.HasValueManager;
@@ -23,8 +23,8 @@ public class ValueFile extends ClientFile {
 
    @Override
    public void read(BufferedReader reader) throws IOException {
-      ValueManager valueManager = Naven.getInstance().getValueManager();
-      HasValueManager hasValueManager = Naven.getInstance().getHasValueManager();
+      ValueManager valueManager = ZenFeiyu.getInstance().getValueManager();
+      HasValueManager hasValueManager = ZenFeiyu.getInstance().getHasValueManager();
 
       String line;
       while ((line = reader.readLine()) != null) {
@@ -70,7 +70,7 @@ public class ValueFile extends ClientFile {
 
    @Override
    public void save(BufferedWriter writer) throws IOException {
-      ValueManager valueManager = Naven.getInstance().getValueManager();
+      ValueManager valueManager = ZenFeiyu.getInstance().getValueManager();
 
       for (Value value : valueManager.getValues()) {
          try {

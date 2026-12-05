@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.modules.impl.render.NameProtect;
 import shit.zen.modules.impl.render.NameTags;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -19,7 +19,7 @@ public class MixinEntityRenderer<T extends Entity, S extends EntityRenderState> 
       at = {@At("RETURN")}
    )
    private void naven$hideOrProtectNameTag(T pEntity, S pState, float pPartialTick, CallbackInfo ci) {
-      if (pEntity instanceof Player && Naven.getInstance().getModuleManager().getModule(NameTags.class).isEnabled()) {
+      if (pEntity instanceof Player && ZenFeiyu.getInstance().getModuleManager().getModule(NameTags.class).isEnabled()) {
          pState.nameTag = null;
          return;
       }

@@ -1,6 +1,6 @@
 package shit.mixin;
 
-import shit.zen.Naven;
+import shit.zen.ZenFeiyu;
 import shit.zen.events.api.types.EventType;
 import shit.zen.events.impl.EventGlobalPacket;
 import shit.zen.modules.impl.misc.InventoryCleaner;
@@ -70,7 +70,7 @@ public abstract class MixinConnection extends SimpleChannelInboundHandler<Packet
    )
    private void onGenericsFtw(Packet<?> pPacket, PacketListener pListener) {
       EventGlobalPacket event = new EventGlobalPacket(EventType.RECEIVE, pPacket);
-      Naven.getInstance().getEventManager().call(event);
+      ZenFeiyu.getInstance().getEventManager().call(event);
       if (!event.isCancelled()) {
          genericsFtw(event.getPacket(), pListener);
       }
@@ -89,7 +89,7 @@ public abstract class MixinConnection extends SimpleChannelInboundHandler<Packet
          this.sendPacket(pInPacket, pFutureListeners, flush);
       } else {
          EventGlobalPacket event = new EventGlobalPacket(EventType.SEND, pInPacket);
-         Naven.getInstance().getEventManager().call(event);
+         ZenFeiyu.getInstance().getEventManager().call(event);
          if (!event.isCancelled()) {
             Packet<?> packet = event.getPacket();
             this.sendPacket(packet, pFutureListeners, flush);
