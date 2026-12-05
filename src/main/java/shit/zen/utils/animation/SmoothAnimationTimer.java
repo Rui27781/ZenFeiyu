@@ -44,6 +44,15 @@ public class SmoothAnimationTimer {
       this.target = value;
    }
 
+   public void setFromValue(double value) {
+      this.value = value;
+   }
+
+   public void setCurrentValue(double value) {
+      this.value = value;
+      this.target = value;
+   }
+
    public double getValue() {
       return this.value;
    }

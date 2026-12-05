@@ -3,7 +3,7 @@ package shit.zen.modules.impl.render;
 import shit.zen.modules.Category;
 import shit.zen.modules.Module;
 import shit.zen.modules.ModuleInfo;
-import shit.zen.ui.ClickGUI;
+import shit.zen.gui.NewClickGui;
 
 @ModuleInfo(
    name = "ClickGUI",
@@ -11,7 +11,7 @@ import shit.zen.ui.ClickGUI;
    description = "The ClickGUI"
 )
 public class ClickGUIModule extends Module {
-   ClickGUI clickGUI = null;
+   NewClickGui clickGUI = null;
 
    @Override
    protected void initModule() {
@@ -22,7 +22,7 @@ public class ClickGUIModule extends Module {
    @Override
    public void onEnable() {
       if (this.clickGUI == null) {
-         this.clickGUI = new ClickGUI();
+         this.clickGUI = new NewClickGui();
       }
 
       mc.setScreen(this.clickGUI);

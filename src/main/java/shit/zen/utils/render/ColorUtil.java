@@ -52,6 +52,10 @@ public final class ColorUtil {
       return fromARGB(a, r, g, b);
    }
 
+   public static int interpolateColor(int first, int second, double progress) {
+      return interpolate(first, second, (float)progress);
+   }
+
    public static Color toColor(int argb) {
       return new Color(argb, true);
    }

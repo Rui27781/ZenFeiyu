@@ -30,8 +30,8 @@ public class ModeSetting extends Setting<String> {
       }
    }
 
-   public List<String> getModes() {
-      return Arrays.asList(this.value.getValues());
+   public String[] getModes() {
+      return this.value.getValues();
    }
 
    public boolean is(String mode) {

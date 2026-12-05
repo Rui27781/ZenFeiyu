@@ -369,8 +369,35 @@ public class RenderUtils {
    }
 
    public static void drawOutlinedBox(AABB bb, PoseStack matrixStack) {
+      // 1.21.11's line pipeline needs POSITION_COLOR_NORMAL_LINE_WIDTH vertices; drawing
+      // the wireframe as twelve thin quads keeps the same look on the proven quad path.
       Matrix4f matrix = matrixStack.last().pose();
-      submitMesh(Mode.DEBUG_LINES, net.minecraft.client.renderer.rendertype.RenderTypes.LINES, consumer -> outlinedBoxVertices(consumer, matrix, bb, -1));
+      float thickness = 0.0025F;
+      float minX = (float)bb.minX;
+      float minY = (float)bb.minY;
+      float minZ = (float)bb.minZ;
+      float maxX = (float)bb.maxX;
+      float maxY = (float)bb.maxY;
+      float maxZ = (float)bb.maxZ;
+
+      for (float y : new float[]{minY, maxY}) {
+         for (float z : new float[]{minZ, maxZ}) {
+            submitMesh(Mode.QUADS, shit.zen.utils.renderer.RenderTypeCompat.DEBUG_QUADS,
+                    consumer -> solidBoxVertices(consumer, matrix, new AABB(minX, y - thickness, z - thickness, maxX, y + thickness, z + thickness), -1));
+         }
+      }
+      for (float x : new float[]{minX, maxX}) {
+         for (float z : new float[]{minZ, maxZ}) {
+            submitMesh(Mode.QUADS, shit.zen.utils.renderer.RenderTypeCompat.DEBUG_QUADS,
+                    consumer -> solidBoxVertices(consumer, matrix, new AABB(x - thickness, minY, z - thickness, x + thickness, maxY, z + thickness), -1));
+         }
+      }
+      for (float x : new float[]{minX, maxX}) {
+         for (float y : new float[]{minY, maxY}) {
+            submitMesh(Mode.QUADS, shit.zen.utils.renderer.RenderTypeCompat.DEBUG_QUADS,
+                    consumer -> solidBoxVertices(consumer, matrix, new AABB(x - thickness, y - thickness, minZ, x + thickness, y + thickness, maxZ), -1));
+         }
+      }
    }
 
    public static void drawSolidBox(AABB bb, BufferBuilder bufferBuilder) {

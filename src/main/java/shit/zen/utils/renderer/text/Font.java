@@ -33,6 +33,10 @@ public class Font {
    }
 
    public Font(ByteBuffer buffer, int height, int charRangeFrom, int charRangeTo, int textureSize, String name) {
+      this(buffer, height, charRangeFrom, charRangeTo, textureSize, name, 2);
+   }
+
+   public Font(ByteBuffer buffer, int height, int charRangeFrom, int charRangeTo, int textureSize, String name, int oversample) {
       this.height = height;
       this.from = charRangeFrom;
       this.textureSize = textureSize;
@@ -43,7 +47,7 @@ public class Font {
       ByteBuffer bitmap = BufferUtils.createByteBuffer(textureSize * textureSize);
       STBTTPackContext packContext = STBTTPackContext.create();
       STBTruetype.stbtt_PackBegin(packContext, bitmap, textureSize, textureSize, 0, 1);
-      STBTruetype.stbtt_PackSetOversampling(packContext, 2, 2);
+      STBTruetype.stbtt_PackSetOversampling(packContext, oversample, oversample);
       STBTruetype.stbtt_PackFontRange(packContext, buffer, 0, (float)height, this.from, cdata);
       STBTruetype.stbtt_PackEnd(packContext);
       this.scale = STBTruetype.stbtt_ScaleForPixelHeight(fontInfo, (float)height);

@@ -81,8 +81,12 @@ public final class Render3DUtils {
 
    private static void edge(PoseStack.Pose pose, VertexConsumer consumer, float x1, float y1, float z1,
                             float x2, float y2, float z2, float red, float green, float blue, float alpha) {
-      consumer.addVertex(pose, x1, y1, z1).setColor(red, green, blue, alpha);
-      consumer.addVertex(pose, x2, y2, z2).setColor(red, green, blue, alpha);
+      // The LINES pipeline's vertex format is POSITION_COLOR_NORMAL_LINE_WIDTH in 1.21.11;
+      // omitting normal/line width makes BufferBuilder.build() throw.
+      consumer.addVertex(pose, x1, y1, z1).setColor(red, green, blue, alpha)
+              .setNormal(0.0F, 1.0F, 0.0F).setLineWidth(2.0F);
+      consumer.addVertex(pose, x2, y2, z2).setColor(red, green, blue, alpha)
+              .setNormal(0.0F, 1.0F, 0.0F).setLineWidth(2.0F);
    }
 
    public static void lineStrip(PoseStack stack, List<Vec3> points, Vec3 camera, float red, float green, float blue, float alpha, double width) {

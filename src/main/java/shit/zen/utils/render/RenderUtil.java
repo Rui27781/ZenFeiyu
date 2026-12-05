@@ -1,0 +1,79 @@
+package shit.zen.utils.render;
+
+import shit.zen.render.GuiContext;
+import shit.zen.render.StencilHelper;
+import shit.zen.utils.RenderUtils;
+import net.minecraft.client.gui.GuiGraphics;
+
+/**
+ * 1.21.11 backed implementations of the master ZenFeiyu RenderUtil calls used by
+ * the ported ClickGui. The leading pose argument is kept for call-site parity and
+ * ignored because drawing is routed through {@link GuiContext}.
+ */
+public final class RenderUtil {
+   private RenderUtil() {
+   }
+
+   private static GuiGraphics begin() {
+      if (StencilHelper.isWriting()) {
+         return null;
+      }
+      return GuiContext.get();
+   }
+
+   public static void drawFilledRect(Object pose, float x, float y, float width, float height, int color) {
+      GuiGraphics graphics = begin();
+      if (graphics == null || width <= 0.0F || height <= 0.0F) {
+         return;
+      }
+      graphics.fill((int)Math.floor(x), (int)Math.floor(y), (int)Math.ceil(x + width), (int)Math.ceil(y + height), color);
+   }
+
+   public static void drawRoundedRect(Object pose, float x, float y, float width, float height, float radius, int color) {
+      GuiGraphics graphics = begin();
+      if (graphics == null || width <= 0.0F || height <= 0.0F) {
+         return;
+      }
+      RenderUtils.drawRoundedRect(graphics, x, y, width, height, radius, color);
+   }
+
+   public static void drawRoundedRect(Object pose, float x, float y, float width, float height, float radius, float shadowSpread, int color) {
+      drawShadow(pose, x - shadowSpread, y - shadowSpread, width + shadowSpread * 2.0F, height + shadowSpread * 2.0F, radius, color);
+   }
+
+   public static void drawShadow(Object pose, float x, float y, float width, float height, float radius, int color) {
+      GuiGraphics graphics = begin();
+      if (graphics == null || width <= 0.0F || height <= 0.0F) {
+         return;
+      }
+      int layers = 5;
+      for (int i = layers; i >= 1; i--) {
+         float spread = i * 1.6F;
+         int alpha = (int)((color >>> 24) / (float)layers);
+         int shade = (alpha & 0xFF) << 24 | color & 0xFFFFFF;
+         RenderUtils.drawRoundedRect(graphics, x - spread, y - spread + 1.5F, width + spread * 2.0F, height + spread * 2.0F, radius + spread, shade);
+      }
+   }
+
+   public static void drawGradientH(Object pose, float x, float y, float width, float height, int from, int to) {
+      GuiGraphics graphics = begin();
+      if (graphics == null || width <= 0.0F || height <= 0.0F) {
+         return;
+      }
+      int steps = 24;
+      float stepWidth = width / steps;
+      for (int i = 0; i < steps; i++) {
+         int color = ColorUtil.interpolate(from, to, (i + 0.5F) / steps);
+         graphics.fill((int)Math.floor(x + i * stepWidth), (int)Math.floor(y),
+                 (int)Math.ceil(x + (i + 1) * stepWidth), (int)Math.ceil(y + height), color);
+      }
+   }
+
+   public static void drawGradientV(Object pose, float x, float y, float width, float height, int from, int to) {
+      GuiGraphics graphics = begin();
+      if (graphics == null || width <= 0.0F || height <= 0.0F) {
+         return;
+      }
+      graphics.fillGradient((int)Math.floor(x), (int)Math.floor(y), (int)Math.ceil(x + width), (int)Math.ceil(y + height), from, to);
+   }
+}

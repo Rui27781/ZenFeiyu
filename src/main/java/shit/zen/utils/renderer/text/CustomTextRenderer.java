@@ -16,6 +16,10 @@ public class CustomTextRenderer {
    private float alpha = 1.0F;
 
    public CustomTextRenderer(String name, int size, int from, int to, int textureSize) {
+      this(name, size, from, to, textureSize, 2);
+   }
+
+   public CustomTextRenderer(String name, int size, int from, int to, int textureSize, int oversample) {
       InputStream in = this.getClass().getResourceAsStream("/assets/heypixel/VcX6svVqmeT8/fonts/" + name + ".ttf");
       if (in == null) {
          throw new RuntimeException("Font not found: " + name);
@@ -36,7 +40,7 @@ public class CustomTextRenderer {
 
       ByteBuffer buffer = BufferUtils.createByteBuffer(bytes.length).put(bytes);
       ((java.nio.Buffer)buffer).flip();
-      this.font = new Font(buffer, size, from, to, textureSize, name);
+      this.font = new Font(buffer, size, from, to, textureSize, name, oversample);
    }
 
    public void setAlpha(float alpha) {

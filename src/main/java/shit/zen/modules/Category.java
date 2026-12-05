@@ -8,7 +8,7 @@ public enum Category {
    RENDER("Render", FontIcons.EYE),
    MISC("Misc", FontIcons.OTHER);
 
-   private final String displayName;
+   public final String displayName;
    private final String icon;
 
    private Category(final String displayName, final String icon) {
