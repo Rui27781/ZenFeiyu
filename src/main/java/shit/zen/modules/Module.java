@@ -22,6 +22,11 @@ public class Module extends HasValue {
    private boolean enabled;
    private int minPermission = 0;
    private int key;
+   private final java.util.List<shit.zen.settings.Setting<?>> masterSettings = new java.util.ArrayList<>();
+
+   public Module(String name, Category category) {
+      this(name, "", category);
+   }
 
    public Module(String name, String description, Category category) {
       this.name = name;
@@ -81,6 +86,7 @@ public class Module extends HasValue {
          if (enabled) {
             this.enabled = true;
             naven.getEventManager().register(this);
+            naven.getMasterEventBus().register(this);
             this.onEnable();
             if (!(this instanceof ClickGUIModule)) {
                HUD module = (HUD)ZenFeiyu.getInstance().getModuleManager().getModule(HUD.class);
@@ -94,6 +100,7 @@ public class Module extends HasValue {
          } else {
             this.enabled = false;
             naven.getEventManager().unregister(this);
+            naven.getMasterEventBus().unregister(this);
             this.onDisable();
             if (!(this instanceof ClickGUIModule)) {
                HUD module = (HUD)ZenFeiyu.getInstance().getModuleManager().getModule(HUD.class);
@@ -154,8 +161,16 @@ public class Module extends HasValue {
     * Adapts this module's Naven values to the master (1.20.1) {@code Setting}
     * contract used by the ported ZenFeiyu ClickGui.
     */
+   public void addSetting(shit.zen.settings.Setting<?> setting) {
+      this.masterSettings.add(setting);
+   }
+
    public java.util.List<shit.zen.settings.Setting<?>> getSettings() {
       java.util.List<shit.zen.settings.Setting<?>> settings = new java.util.ArrayList<>();
+      if (!this.masterSettings.isEmpty()) {
+         settings.addAll(this.masterSettings);
+         return settings;
+      }
       for (shit.zen.values.Value value : ZenFeiyu.getInstance().getValueManager().getValuesByHasValue(this)) {
          switch (value.getValueType()) {
             case BOOLEAN:

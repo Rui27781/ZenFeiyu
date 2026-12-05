@@ -5,6 +5,7 @@ import shit.zen.events.api.EventTarget;
 import shit.zen.events.impl.EventKey;
 import shit.zen.events.impl.EventMouseClick;
 import shit.zen.exceptions.NoSuchModuleException;
+import shit.zen.modules.impl.client.FreeLook;
 import shit.zen.modules.impl.combat.AimAssist;
 import shit.zen.modules.impl.combat.AntiBots;
 import shit.zen.modules.impl.combat.AttackCrystal;
@@ -88,6 +89,7 @@ public class ModuleManager {
 
    private void initModules() {
       this.registerModule(
+         new FreeLook(),
          new Aura(),
          new Criticals(),
          new AutoThrow(),

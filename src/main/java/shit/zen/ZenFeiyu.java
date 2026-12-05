@@ -1,6 +1,8 @@
 package shit.zen;
 
+import shit.zen.bridge.MasterEventBridge;
 import shit.zen.commands.CommandManager;
+import shit.zen.event.EventBus;
 import shit.zen.events.api.EventManager;
 import shit.zen.events.api.EventTarget;
 import shit.zen.events.api.types.EventType;
@@ -39,6 +41,7 @@ public class ZenFeiyu {
    private final CommandManager commandManager;
    private final FileManager fileManager;
    private final NotificationManager notificationManager;
+   private final EventBus masterEventBus;
    public static float TICK_TIMER = 1.0F;
    public static int skipTicks = 0;
    public static Queue<Runnable> skipTasks = new ConcurrentLinkedQueue<>();
@@ -65,6 +68,8 @@ public class ZenFeiyu {
       this.notificationManager = new NotificationManager();
       this.fileManager.load();
       this.moduleManager.getModule(ClickGUIModule.class).setEnabled(false);
+      this.masterEventBus = new EventBus();
+      this.eventManager.register(new MasterEventBridge(this.masterEventBus));
       this.eventManager.register(getInstance());
       this.eventManager.register(this.eventWrapper);
       this.eventManager.register(new RotationManager());
@@ -118,6 +123,10 @@ public class ZenFeiyu {
 
    public RotationManager getRotationManager() {
       return this.rotationManager;
+   }
+
+   public EventBus getMasterEventBus() {
+      return this.masterEventBus;
    }
 
    public ModuleManager getModuleManager() {

@@ -6,7 +6,8 @@ public enum Category {
    COMBAT("Combat", FontIcons.SWORD),
    MOVEMENT("Movement", FontIcons.RUNNING),
    RENDER("Render", FontIcons.EYE),
-   MISC("Misc", FontIcons.OTHER);
+   MISC("Misc", FontIcons.OTHER),
+   CLIENT("Client", FontIcons.OTHER);
 
    public final String displayName;
    private final String icon;
