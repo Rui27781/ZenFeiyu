@@ -22,7 +22,7 @@ public abstract class MixinPlayer extends LivingEntity {
    }
 
    @Redirect(
-      method = {"attack"},
+      method = {"causeExtraKnockback"},
       at = @At(
          value = "INVOKE",
          target = "Lnet/minecraft/world/entity/player/Player;getYRot()F"
@@ -35,7 +35,7 @@ public abstract class MixinPlayer extends LivingEntity {
    }
 
    @Redirect(
-      method = {"attack"},
+      method = {"causeExtraKnockback"},
       at = @At(
          value = "INVOKE",
          target = "Lnet/minecraft/world/entity/player/Player;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V"
@@ -50,7 +50,7 @@ public abstract class MixinPlayer extends LivingEntity {
    }
 
    @Redirect(
-      method = {"attack"},
+      method = {"causeExtraKnockback"},
       at = @At(
          value = "INVOKE",
          target = "Lnet/minecraft/world/entity/player/Player;setSprinting(Z)V"

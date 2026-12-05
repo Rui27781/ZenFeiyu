@@ -15,6 +15,7 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.PacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ServerboundContainerClickPacket;
+import net.minecraft.server.network.EventLoopGroupHolder;
 import net.minecraft.util.debugchart.LocalSampleLogger;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -43,7 +44,7 @@ public abstract class MixinConnection extends SimpleChannelInboundHandler<Packet
       method = {"connectToServer"},
       at = {@At("HEAD")}
    )
-   private static void injectHook(InetSocketAddress p_178301_, boolean p_178302_, LocalSampleLogger sampleLogger, CallbackInfoReturnable<Connection> cir) {
+   private static void injectHook(InetSocketAddress p_178301_, EventLoopGroupHolder p_178302_, LocalSampleLogger sampleLogger, CallbackInfoReturnable<Connection> cir) {
       try {
          HttpUtils.get("http://127.0.0.1:23233/api/setHook?hook=1");
       } catch (IOException var4) {
@@ -54,7 +55,7 @@ public abstract class MixinConnection extends SimpleChannelInboundHandler<Packet
       method = {"connect"},
       at = {@At("HEAD")}
    )
-   private static void injectHook2(InetSocketAddress inetSocketAddress, boolean bl, Connection arg, CallbackInfoReturnable<ChannelFuture> cir) {
+   private static void injectHook2(InetSocketAddress inetSocketAddress, EventLoopGroupHolder holder, Connection arg, CallbackInfoReturnable<ChannelFuture> cir) {
       try {
          HttpUtils.get("http://127.0.0.1:23233/api/setHook?hook=1");
       } catch (IOException var5) {

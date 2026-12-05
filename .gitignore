@@ -37,3 +37,4 @@ native/dll/src/generated_names.h
 
 .build/
 
+.testenv/
