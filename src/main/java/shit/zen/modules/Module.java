@@ -86,7 +86,7 @@ public class Module extends HasValue {
          if (enabled) {
             this.enabled = true;
             naven.getEventManager().register(this);
-            naven.getMasterEventBus().register(this);
+            if (naven.getMasterEventBus() != null) { naven.getMasterEventBus().register(this); }
             this.onEnable();
             if (!(this instanceof ClickGUIModule)) {
                HUD module = (HUD)ZenFeiyu.getInstance().getModuleManager().getModule(HUD.class);
@@ -100,7 +100,7 @@ public class Module extends HasValue {
          } else {
             this.enabled = false;
             naven.getEventManager().unregister(this);
-            naven.getMasterEventBus().unregister(this);
+            if (naven.getMasterEventBus() != null) { naven.getMasterEventBus().unregister(this); }
             this.onDisable();
             if (!(this instanceof ClickGUIModule)) {
                HUD module = (HUD)ZenFeiyu.getInstance().getModuleManager().getModule(HUD.class);
@@ -113,6 +113,7 @@ public class Module extends HasValue {
             }
          }
       } catch (Exception var5) {
+         var5.printStackTrace();
       }
    }
 

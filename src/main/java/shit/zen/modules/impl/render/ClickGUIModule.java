@@ -21,11 +21,15 @@ public class ClickGUIModule extends Module {
 
    @Override
    public void onEnable() {
-      if (this.clickGUI == null) {
-         this.clickGUI = new NewClickGui();
-      }
+      try {
+         if (this.clickGUI == null) {
+            this.clickGUI = new NewClickGui();
+         }
 
-      mc.setScreen(this.clickGUI);
+         mc.setScreen(this.clickGUI);
+      } catch (Throwable t) {
+         t.printStackTrace();
+      }
       this.toggle();
    }
 }

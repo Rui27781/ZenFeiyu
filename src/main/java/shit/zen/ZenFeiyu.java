@@ -50,6 +50,7 @@ public class ZenFeiyu {
       System.out.println("ZenFeiyu Init");
       instance = this;
       this.eventManager = new EventManager();
+      this.masterEventBus = new EventBus();
       try {
          Fonts.loadFonts();
       } catch (IOException var2) {
@@ -68,7 +69,6 @@ public class ZenFeiyu {
       this.notificationManager = new NotificationManager();
       this.fileManager.load();
       this.moduleManager.getModule(ClickGUIModule.class).setEnabled(false);
-      this.masterEventBus = new EventBus();
       this.eventManager.register(new MasterEventBridge(this.masterEventBus));
       this.eventManager.register(getInstance());
       this.eventManager.register(this.eventWrapper);
