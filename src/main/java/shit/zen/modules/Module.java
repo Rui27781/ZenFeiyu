@@ -150,6 +150,33 @@ public class Module extends HasValue {
       return this.key;
    }
 
+   /**
+    * Adapts this module's Naven values to the master (1.20.1) {@code Setting}
+    * contract used by the ported ZenFeiyu ClickGui.
+    */
+   public java.util.List<shit.zen.settings.Setting<?>> getSettings() {
+      java.util.List<shit.zen.settings.Setting<?>> settings = new java.util.ArrayList<>();
+      for (shit.zen.values.Value value : ZenFeiyu.getInstance().getValueManager().getValuesByHasValue(this)) {
+         switch (value.getValueType()) {
+            case BOOLEAN:
+               settings.add(new shit.zen.settings.impl.BooleanSetting(value.getBooleanValue()));
+               break;
+            case FLOAT:
+               settings.add(new shit.zen.settings.impl.NumberSetting(value.getFloatValue()));
+               break;
+            case MODE:
+               settings.add(new shit.zen.settings.impl.ModeSetting(value.getModeValue()));
+               break;
+            case STRING:
+               settings.add(new shit.zen.settings.impl.StringSetting(value.getStringValue()));
+               break;
+            default:
+               break;
+         }
+      }
+      return settings;
+   }
+
    public Module() {
    }
 
