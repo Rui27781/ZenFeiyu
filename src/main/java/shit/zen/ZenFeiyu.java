@@ -71,6 +71,7 @@ public class ZenFeiyu {
       this.moduleManager.getModule(ClickGUIModule.class).setEnabled(false);
       this.eventManager.register(new MasterEventBridge(this.masterEventBus));
       this.eventManager.register(new shit.zen.hud.HudRenderer());
+      net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(new shit.zen.bridge.ZenUiHook());
       if (Boolean.getBoolean("zen.debug.openGui")) {
          Thread debugThread = new Thread(() -> {
             try { Thread.sleep(22000L); } catch (InterruptedException ignored) { return; }

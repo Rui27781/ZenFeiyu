@@ -258,6 +258,10 @@ public class RenderUtils {
    }
 
    public static void drawRoundedRect(PoseStack poseStack, float x, float y, float width, float height, float edgeRadius, int color) {
+      if (shit.zen.render.GuiContext.get() != null && edgeRadius > 0.0F
+              && shit.zen.render.ZenRoundedRect.submit(x, y, width, height, edgeRadius, edgeRadius, edgeRadius, edgeRadius, color, color, false, 0.0F)) {
+         return;
+      }
       if (width == 0.0F || height == 0.0F) {
          return;
       }
