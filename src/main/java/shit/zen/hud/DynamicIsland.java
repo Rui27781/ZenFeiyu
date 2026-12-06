@@ -30,7 +30,7 @@ public class DynamicIsland {
         }
     }
 
-    final List<IHudElement> elements = Arrays.asList(new TabListHud(), new WatermarkHud());
+    final List<IHudElement> elements = Arrays.asList(new TabListHud(), new ScaffoldHud(), new EventAlertHud(), new AutoPlayHud(), new WatermarkHud());
     private final DynamicIsland.ActiveElementSelector activeElementSelector = new DynamicIsland.ActiveElementSelector(this);
     private final SpringAnimation widthAnim = new SpringAnimation(300.0f, 1.2f, 20.0f, 170.0f);
     private final SpringAnimation heightAnim = new SpringAnimation(300.0f, 1.2f, 20.0f, 18.0f);
