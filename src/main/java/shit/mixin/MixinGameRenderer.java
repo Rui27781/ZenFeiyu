@@ -61,7 +61,7 @@ public class MixinGameRenderer {
    private static void getNightVisionScale(LivingEntity pLivingEntity, float pNanoTime, CallbackInfoReturnable<Float> cir) {
       FullBright module = (FullBright)ZenFeiyu.getInstance().getModuleManager().getModule(FullBright.class);
       if (module.isEnabled()) {
-         cir.setReturnValue(module.brightness.getCurrentValue());
+         cir.setReturnValue(module.brightnessSetting.getValue().floatValue() / 100.0F);
          cir.cancel();
       }
    }

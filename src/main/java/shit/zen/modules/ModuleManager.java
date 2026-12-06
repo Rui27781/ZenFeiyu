@@ -49,6 +49,7 @@ import shit.zen.modules.impl.render.Animations;
 import shit.zen.modules.impl.render.AntiBlindness;
 import shit.zen.modules.impl.render.AntiNausea;
 import shit.zen.modules.impl.render.ChestESP;
+import shit.zen.modules.impl.render.AspectRatio;
 import shit.zen.modules.impl.render.ClickGUIModule;
 import shit.zen.modules.impl.render.Compass;
 import shit.zen.modules.impl.render.EffectDisplay;
@@ -139,6 +140,7 @@ public class ModuleManager {
          new Projectile(),
          new TimeChanger(),
          new FullBright(),
+         new AspectRatio(),
          new NameProtect(),
          new NoHurtCam(),
          new AutoClicker(),

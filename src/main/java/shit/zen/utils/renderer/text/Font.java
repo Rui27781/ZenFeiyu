@@ -115,8 +115,9 @@ public class Font {
             org.lwjgl.system.MemoryUtil.memPutInt(pixels + (long)i * 4L, coverage << 24 | 16777215);
          }
 
-         Identifier location = Identifier.fromNamespaceAndPath("naven", "font/" + name);
-         DynamicTexture texture = new DynamicTexture(() -> "naven-font-" + name, image);
+         String safeName = name.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9/._-]", "_");
+         Identifier location = Identifier.fromNamespaceAndPath("naven", "font/" + safeName);
+         DynamicTexture texture = new DynamicTexture(() -> "naven-font-" + safeName, image);
          image = null;
          minecraft.getTextureManager().register(location, texture);
          return location;

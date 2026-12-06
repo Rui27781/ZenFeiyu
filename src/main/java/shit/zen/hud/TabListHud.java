@@ -72,8 +72,8 @@ implements IHudElement {
             PlayerInfo player = players.get(i);
             poseStack.pushMatrix();
             poseStack.translate(entryX, rowWidth);
-            guiGraphics.blit(player.getSkin().body().texturePath(), 0, 0, 8, 8, 8.0f, 8.0f, 8.0f, 8.0f);
-            guiGraphics.blit(player.getSkin().body().texturePath(), 0, 0, 8, 8, 40.0f, 8.0f, 8.0f, 8.0f);
+            guiGraphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, player.getSkin().body().texturePath(), 0, 0, 8.0f, 8.0f, 8, 8, 64, 64);
+            guiGraphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, player.getSkin().body().texturePath(), 0, 0, 40.0f, 8.0f, 8, 8, 64, 64);
             poseStack.popMatrix();
         }
     }

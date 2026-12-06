@@ -79,7 +79,7 @@ public final class GlHelper {
       }
       try {
          net.minecraft.resources.Identifier skin = player.getSkin().body().texturePath();
-         canvas.getGuiGraphics().blit(skin, (int)x, (int)y, (int)width, (int)height, 8.0F, 8.0F, 8.0F, 8.0F);
+         canvas.getGuiGraphics().blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, skin, (int)x, (int)y, 8.0F, 8.0F, (int)width, (int)height, 64, 64);
       } catch (Throwable ignored) {
       }
    }

@@ -373,8 +373,7 @@ public class MusicPlayerScreen extends Screen {
                 var gpuTexture = texture.getTexture();
                 int texWidth = gpuTexture == null ? 64 : gpuTexture.getWidth(0);
                 int texHeight = gpuTexture == null ? 64 : gpuTexture.getHeight(0);
-                this.activeGraphics.blit(wrapper.get(), (int)x, (int)y, (int)size, (int)size,
-                        0.0F, 0.0F, (float)texWidth, (float)texHeight);
+                this.activeGraphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, wrapper.get(), (int)x, (int)y, 0.0F, 0.0F, (int)size, (int)size, texWidth, texHeight);
                 return;
             }
         }

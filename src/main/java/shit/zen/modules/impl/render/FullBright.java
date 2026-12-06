@@ -2,21 +2,26 @@ package shit.zen.modules.impl.render;
 
 import shit.zen.modules.Category;
 import shit.zen.modules.Module;
-import shit.zen.modules.ModuleInfo;
-import shit.zen.values.ValueBuilder;
-import shit.zen.values.impl.FloatValue;
+import shit.zen.settings.impl.NumberSetting;
+import shit.zen.utils.misc.Triple;
+import shit.zen.utils.misc.TripleProvider;
 
-@ModuleInfo(
-   name = "FullBright",
-   description = "Make your world brighter.",
-   category = Category.RENDER
-)
-public class FullBright extends Module {
-   public FloatValue brightness = ValueBuilder.create(this, "Brightness")
-      .setDefaultFloatValue(1.0F)
-      .setFloatStep(0.1F)
-      .setMinFloatValue(0.0F)
-      .setMaxFloatValue(1.0F)
-      .build()
-      .getFloatValue();
+public class FullBright
+extends Module
+implements TripleProvider {
+    public static FullBright INSTANCE;
+    public final NumberSetting brightnessSetting = new NumberSetting("Brightness", 100.0f, 0.0f, 100.0f, 1.0f);
+
+    public FullBright() {
+        super("FullBright", Category.RENDER);
+        INSTANCE = this;
+    }
+
+    @Override
+    public Triple getTriple() {
+        if (this.isEnabled()) {
+            return new Triple(this.getName(), String.valueOf(this.brightnessSetting.getValue().intValue()), true);
+        }
+        return null;
+    }
 }
