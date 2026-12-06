@@ -5,6 +5,7 @@ import shit.zen.events.api.EventTarget;
 import shit.zen.events.impl.EventKey;
 import shit.zen.events.impl.EventMouseClick;
 import shit.zen.exceptions.NoSuchModuleException;
+import shit.zen.hud.ModuleListHud;
 import shit.zen.hud.PotionEffectsHud;
 import shit.zen.modules.impl.client.FreeLook;
 import shit.zen.modules.impl.combat.AimAssist;
@@ -50,6 +51,7 @@ import shit.zen.modules.impl.render.EffectDisplay;
 import shit.zen.modules.impl.render.FullBright;
 import shit.zen.modules.impl.render.Glow;
 import shit.zen.modules.impl.render.HUD;
+import shit.zen.modules.impl.render.Interface;
 import shit.zen.modules.impl.render.ItemTags;
 import shit.zen.modules.impl.render.MotionBlur;
 import shit.zen.modules.impl.render.NameProtect;
@@ -94,6 +96,8 @@ public class ModuleManager {
          new FreeLook(),
          new PotionEffectsHud(),
          new Watermark(),
+         new Interface(),
+         new ModuleListHud(),
          new Aura(),
          new Criticals(),
          new AutoThrow(),
