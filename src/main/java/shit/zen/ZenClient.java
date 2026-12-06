@@ -7,6 +7,7 @@ import shit.zen.modules.ModuleManager;
  * this keeps the original call sites ({@code ZenClient.getInstance()...}) intact.
  */
 public class ZenClient {
+   public static String configDir = System.getProperty("user.home") + java.io.File.separator + ".zen";
    private static final ZenClient INSTANCE = new ZenClient();
    private static final ConfigFacade CONFIG = new ConfigFacade();
 

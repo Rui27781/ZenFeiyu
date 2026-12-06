@@ -36,6 +36,8 @@ $jsr = 'C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/com.google.cod
 $cp.Add($jsr)
 $ann = 'C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/24.0.1/13c5c75c4206580aa4d683bffee658caae6c9f43/annotations-24.0.1.jar'
 $cp.Add($ann)
+$jlayer = Join-Path $root 'libs/jlayer-1.0.1.jar'
+if (Test-Path $jlayer) { $cp.Add(($jlayer -replace '\\', '/')) }
 
 $argFile = Join-Path $work 'javac.args'
 $lines = @('-encoding', 'UTF-8', '-proc:none', '-nowarn', '-Xmaxerrs', "$MaxErrors", '-d', "`"$($classesDir -replace '\\','/')`"", '-cp', "`"$($cp -join ';')`"")
@@ -54,4 +56,5 @@ if ($code -ne 0) {
     Select-String -Path $utf8 -Pattern 'error:' | Select-Object -First $MaxErrors | ForEach-Object { $_.Line }
     exit 1
 }
+if (Test-Path $jlayer) { Push-Location $classesDir; & "$jdk\bin\jar.exe" xf "$jlayer"; Pop-Location }
 Write-Host 'javac ok'
