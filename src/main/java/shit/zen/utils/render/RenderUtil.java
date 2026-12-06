@@ -73,6 +73,10 @@ public final class RenderUtil {
       }
    }
 
+   public static void drawRoundedRectCorners(Object pose, float x, float y, float width, float height, float radius, boolean tl, boolean tr, boolean br, boolean bl, int color) {
+      drawRoundedRect(pose, x, y, width, height, radius, color);
+   }
+
    public static void drawBlurredRect(Object pose, float x, float y, float width, float height, float radius, float blurRadius, float alpha, int color) {
       int base = color == 0 ? 0xFF0C0E14 : color;
       int shaded = ((int)(Math.max(0.0F, Math.min(1.0F, alpha)) * 255.0F) << 24) | (base & 0xFFFFFF);

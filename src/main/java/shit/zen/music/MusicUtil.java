@@ -1,6 +1,7 @@
 package shit.zen.music;
 
 import shit.zen.render.FontRenderer;
+import shit.zen.render.ZenFont;
 
 /** Small formatting helpers shared by the music HUD and the music screen. */
 public final class MusicUtil {
@@ -12,6 +13,26 @@ public final class MusicUtil {
         long minutes = totalSeconds / 60L;
         long seconds = totalSeconds % 60L;
         return String.format("%d:%02d", minutes, seconds);
+    }
+
+    public static String trim(ZenFont font, String text, float maxWidth) {
+        if (text == null || text.isEmpty() || font == null) {
+            return "";
+        }
+        if (font.getStringWidth(text) <= maxWidth) {
+            return text;
+        }
+        String ellipsis = "...";
+        float ellipsisWidth = font.getStringWidth(ellipsis);
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (font.getStringWidth(builder.toString() + c) + ellipsisWidth > maxWidth) {
+                break;
+            }
+            builder.append(c);
+        }
+        return builder.append(ellipsis).toString();
     }
 
     public static String trim(FontRenderer font, String text, float maxWidth) {

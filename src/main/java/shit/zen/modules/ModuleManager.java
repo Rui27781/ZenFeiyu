@@ -11,6 +11,7 @@ import shit.zen.hud.ModuleListHud;
 import shit.zen.hud.PotionEffectsHud;
 import shit.zen.hud.TargetHud;
 import shit.zen.modules.impl.client.FreeLook;
+import shit.zen.modules.impl.client.MusicPlayer;
 import shit.zen.modules.impl.combat.AimAssist;
 import shit.zen.modules.impl.combat.AntiBots;
 import shit.zen.modules.impl.combat.AttackCrystal;
@@ -97,6 +98,7 @@ public class ModuleManager {
    private void initModules() {
       this.registerModule(
          new FreeLook(),
+         new MusicPlayer(),
          new PotionEffectsHud(),
          new Watermark(),
          new Interface(),
