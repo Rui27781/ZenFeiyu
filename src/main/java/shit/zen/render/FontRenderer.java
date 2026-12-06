@@ -21,6 +21,10 @@ public final class FontRenderer {
       this.baseSize = baseSize;
    }
 
+   public FontRenderer(String fontName, float size) {
+      this(fontName, size, FontPresets.rendererFor(fontName), FontPresets.baseSizeFor(fontName));
+   }
+
    public String getFontName() {
       return this.fontName;
    }

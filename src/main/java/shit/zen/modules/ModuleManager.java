@@ -6,6 +6,7 @@ import shit.zen.events.impl.EventKey;
 import shit.zen.events.impl.EventMouseClick;
 import shit.zen.exceptions.NoSuchModuleException;
 import shit.zen.hud.AttackTargetHud;
+import shit.zen.hud.KeyBindsHud;
 import shit.zen.hud.ModuleListHud;
 import shit.zen.hud.PotionEffectsHud;
 import shit.zen.hud.TargetHud;
@@ -102,6 +103,7 @@ public class ModuleManager {
          new ModuleListHud(),
          new TargetHud(),
          new AttackTargetHud(),
+         new KeyBindsHud(),
          new Aura(),
          new Criticals(),
          new AutoThrow(),

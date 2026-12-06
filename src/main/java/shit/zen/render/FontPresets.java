@@ -18,6 +18,27 @@ public final class FontPresets {
       return CACHE.computeIfAbsent(cacheKey, k -> new FontRenderer(key, size, supplier.get(), base));
    }
 
+   public static CustomTextRenderer rendererFor(String key) {
+      return switch (key) {
+         case "pingfang" -> Fonts.harmony;
+         case "product_sans_regular" -> Fonts.productSans;
+         case "asta" -> Fonts.poppinsBold;
+         case "poppins_regular" -> Fonts.poppins;
+         case "poppins_medium" -> Fonts.poppinsMedium;
+         case "poppins_bold" -> Fonts.poppinsBold;
+         case "zenicon" -> Fonts.zenIcon;
+         case "museo" -> Fonts.zenUiExtraBold;
+         case "material" -> Fonts.material;
+         case "axiforma_bold" -> Fonts.zenUiBold;
+         case "axiforma_extrabold" -> Fonts.zenUiExtraBold;
+         default -> Fonts.zenUi;
+      };
+   }
+
+   public static float baseSizeFor(String key) {
+      return "material".equals(key) ? 24.0F : 32.0F;
+   }
+
    public static FontRenderer pingfang(float size) {
       return get("pingfang", size, () -> Fonts.harmony, 32.0F);
    }
