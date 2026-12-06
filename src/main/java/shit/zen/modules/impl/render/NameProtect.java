@@ -72,6 +72,13 @@ public class NameProtect extends Module {
       TextReplacer.setName(playerName, REPLACEMENT_PLAIN, REPLACEMENT_TEXT);
    }
 
+   public static String getProtectedName() {
+      if (mc.player == null) {
+         return "Player";
+      }
+      return active() ? "Hidden" : mc.player.getName().getString();
+   }
+
    public static String getName(String string) {
       return TextReplacer.replace(string);
    }

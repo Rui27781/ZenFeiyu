@@ -7,6 +7,7 @@ import shit.zen.events.impl.EventMouseClick;
 import shit.zen.exceptions.NoSuchModuleException;
 import shit.zen.hud.ModuleListHud;
 import shit.zen.hud.PotionEffectsHud;
+import shit.zen.hud.TargetHud;
 import shit.zen.modules.impl.client.FreeLook;
 import shit.zen.modules.impl.combat.AimAssist;
 import shit.zen.modules.impl.combat.AntiBots;
@@ -98,6 +99,7 @@ public class ModuleManager {
          new Watermark(),
          new Interface(),
          new ModuleListHud(),
+         new TargetHud(),
          new Aura(),
          new Criticals(),
          new AutoThrow(),

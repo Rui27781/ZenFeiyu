@@ -67,6 +67,32 @@ public final class GlHelper {
       return width;
    }
 
+   public static void drawPlayerHead(net.minecraft.client.player.AbstractClientPlayer player,
+                                      float x, float y, float width, float height, float alpha) {
+      drawPlayerHeadRounded(player, x, y, width, height, alpha, 0.0F);
+   }
+
+   public static void drawPlayerHeadRounded(net.minecraft.client.player.AbstractClientPlayer player,
+                                             float x, float y, float width, float height, float alpha, float radius) {
+      if (canvas == null || player == null) {
+         return;
+      }
+      try {
+         net.minecraft.resources.Identifier skin = player.getSkin().body().texturePath();
+         canvas.getGuiGraphics().blit(skin, (int)x, (int)y, (int)width, (int)height, 8.0F, 8.0F, 8.0F, 8.0F);
+      } catch (Throwable ignored) {
+      }
+   }
+
+   public static void drawGradientRoundedRect(float x, float y, float width, float height, float radius,
+                                               Color from, Color to) {
+      if (canvas == null) {
+         return;
+      }
+      canvas.getGuiGraphics().fillGradient((int)x, (int)y, (int)(x + width), (int)(y + height),
+              from.getRGB(), to.getRGB());
+   }
+
    public static void drawRoundedRect(float x, float y, float width, float height, float radius, Paint paint) {
       if (canvas != null) {
          canvas.drawRoundedRect(RoundedRectangle.ofXYWHR(x, y, width, height, radius), paint);
