@@ -104,8 +104,10 @@ extends UIElement {
         for (ModuleElement moduleElement : visibleModules) {
             totalContentHeight += moduleElement.getHeight();
         }
-        this.panelHeight = totalContentHeight + 20.0f;
-        this.scrollAmount = Mth.clamp(this.scrollAmount, 0.0f, Math.max(0.0f, totalContentHeight - this.panelHeight + 20.0f));
+        float maxPanelHeight = Math.max(70.0f, (float)(clickGui.height - this.posY - 12.0f));
+        this.panelHeight = Math.min(totalContentHeight + 20.0f, maxPanelHeight);
+        float maxScroll = Math.max(0.0f, totalContentHeight - (this.panelHeight - 20.0f));
+        this.scrollAmount = Mth.clamp(this.scrollAmount, 0.0f, maxScroll);
         this.scrollTimer.animate(this.scrollAmount, 0.22, Easings.EASE_OUT_POW2);
         this.scrollTimer.tick();
         this.tooltipTimer.animate(this.showTooltip ? 1.0 : 0.0, 0.3, Easings.EASE_OUT_POW2);
