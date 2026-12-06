@@ -66,7 +66,11 @@ public final class MasterEventBridge {
 
    @EventTarget
    public void onRender2D(EventRender2D event) {
+      shit.zen.render.DrawContext drawContext =
+              new shit.zen.render.DrawContext(event.getGuiGraphics(), event.getStack());
+      shit.zen.render.GlHelper.setCanvas(drawContext);
       this.bus.call(new Render2DEvent(event.getStack(), event.getGuiGraphics(), 1.0F));
+      this.bus.call(new shit.zen.event.impl.GlRenderEvent(event.getGuiGraphics(), event.getStack(), drawContext));
    }
 
    @EventTarget

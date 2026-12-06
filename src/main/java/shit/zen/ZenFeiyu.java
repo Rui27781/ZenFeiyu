@@ -70,6 +70,7 @@ public class ZenFeiyu {
       this.fileManager.load();
       this.moduleManager.getModule(ClickGUIModule.class).setEnabled(false);
       this.eventManager.register(new MasterEventBridge(this.masterEventBus));
+      this.eventManager.register(new shit.zen.hud.HudRenderer());
       this.eventManager.register(getInstance());
       this.eventManager.register(this.eventWrapper);
       this.eventManager.register(new RotationManager());

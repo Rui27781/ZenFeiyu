@@ -21,6 +21,10 @@ public final class RenderUtil {
       return GuiContext.get();
    }
 
+   public static boolean isHovered(float x, float y, float width, float height, int mouseX, int mouseY) {
+      return mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height;
+   }
+
    public static void drawFilledRect(Object pose, float x, float y, float width, float height, int color) {
       GuiGraphics graphics = begin();
       if (graphics == null || width <= 0.0F || height <= 0.0F) {
