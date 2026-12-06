@@ -21,6 +21,13 @@ public class Fonts {
    public static CustomTextRenderer zenIcon;
    public static CustomTextRenderer material;
 
+   private static final java.util.HashMap<String, CustomTextRenderer> SIZED = new java.util.HashMap<>();
+
+   public static CustomTextRenderer sized(String name, int px, int from, int to, int textureSize, int oversample) {
+      String key = name + '@' + px + ':' + from + '-' + to + '/' + textureSize + '/' + oversample;
+      return SIZED.computeIfAbsent(key, k -> new CustomTextRenderer(name, px, from, to, textureSize, oversample));
+   }
+
    public static void loadFonts() throws IOException, FontFormatException {
       opensans = new CustomTextRenderer("opensans", 32, 0, 255, 512);
       harmony = new CustomTextRenderer("harmony", 32, 0, 65535, 16384);

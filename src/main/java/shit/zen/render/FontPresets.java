@@ -4,18 +4,16 @@ import shit.zen.utils.renderer.Fonts;
 import shit.zen.utils.renderer.text.CustomTextRenderer;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Supplier;
 
-/** Master ZenFeiyu font presets mapped onto the 1.21.11 atlas fonts. */
+/**
+ * Master ZenFeiyu font presets backed by 1.21.11 atlas fonts. Each requested
+ * size gets its own atlas so glyphs are rasterised at their final pixel size
+ * instead of being scaled from a shared 32px atlas (which looked blurry).
+ */
 public final class FontPresets {
    private static final Map<String, FontRenderer> CACHE = new HashMap<>();
 
    private FontPresets() {
-   }
-
-   private static FontRenderer get(String key, float size, Supplier<CustomTextRenderer> supplier, float base) {
-      String cacheKey = key + "@" + size;
-      return CACHE.computeIfAbsent(cacheKey, k -> new FontRenderer(key, size, supplier.get(), base));
    }
 
    public static CustomTextRenderer rendererFor(String key) {
@@ -39,51 +37,74 @@ public final class FontPresets {
       return "material".equals(key) ? 24.0F : 32.0F;
    }
 
+   private static FontRenderer sized(String key, float size) {
+      String cacheKey = key + '@' + size;
+      return CACHE.computeIfAbsent(cacheKey, k -> {
+         int px = Math.max(6, Math.round(size));
+         CustomTextRenderer renderer;
+         switch (key) {
+            case "pingfang" -> renderer = Fonts.sized("pingfang_sc_regular", px, 0, 0xFFFF, px <= 14 ? 2048 : 4096, 2);
+            case "asta" -> renderer = Fonts.sized("AstaSans-Medium", px, 0, 255, 2048, 2);
+            case "museo" -> renderer = Fonts.sized("MuseoSansCyrl-900", px, 0, 255, 1024, 2);
+            case "material" -> renderer = Fonts.sized("MaterialIcons-Regular", px, 0xE000, 0xEFFF, 2048, 2);
+            case "zenicon" -> renderer = Fonts.sized("zenicon-Regular", px, 0xE000, 0xEFFF, 1024, 2);
+            case "product_sans_regular" -> renderer = Fonts.sized("product_sans_regular", px, 0, 255, 1024, 2);
+            case "poppins_regular" -> renderer = Fonts.sized("Poppins-Regular", px, 0, 255, 1024, 2);
+            case "poppins_medium" -> renderer = Fonts.sized("Poppins-Medium", px, 0, 255, 1024, 2);
+            case "poppins_bold" -> renderer = Fonts.sized("Poppins-Bold", px, 0, 255, 1024, 2);
+            case "axiforma_bold" -> renderer = Fonts.sized("axiforma_bold", px, 0, 255, 1024, 2);
+            case "axiforma_extrabold" -> renderer = Fonts.sized("axiforma_extrabold", px, 0, 255, 1024, 2);
+            default -> renderer = Fonts.sized("axiforma_regular", px, 0, 255, 1024, 2);
+         }
+         return new FontRenderer(key, size, renderer, px);
+      });
+   }
+
    public static FontRenderer pingfang(float size) {
-      return get("pingfang", size, () -> Fonts.harmony, 32.0F);
+      return sized("pingfang", size);
    }
 
    public static FontRenderer productSans(float size) {
-      return get("product_sans_regular", size, () -> Fonts.productSans, 32.0F);
+      return sized("product_sans_regular", size);
    }
 
    public static FontRenderer astaSans(float size) {
-      return get("asta", size, () -> Fonts.poppinsBold, 32.0F);
+      return sized("asta", size);
    }
 
    public static FontRenderer poppinsRegular(float size) {
-      return get("poppins_regular", size, () -> Fonts.poppins, 32.0F);
+      return sized("poppins_regular", size);
    }
 
    public static FontRenderer poppinsMedium(float size) {
-      return get("poppins_medium", size, () -> Fonts.poppinsMedium, 32.0F);
+      return sized("poppins_medium", size);
    }
 
    public static FontRenderer poppinsBold(float size) {
-      return get("poppins_bold", size, () -> Fonts.poppinsBold, 32.0F);
+      return sized("poppins_bold", size);
    }
 
    public static FontRenderer zenIcon(float size) {
-      return get("zenicon", size, () -> Fonts.zenIcon, 32.0F);
+      return sized("zenicon", size);
    }
 
    public static FontRenderer museoSans(float size) {
-      return get("museo", size, () -> Fonts.zenUiExtraBold, 32.0F);
+      return sized("museo", size);
    }
 
    public static FontRenderer materialIcons(float size) {
-      return get("material", size, () -> Fonts.material, 24.0F);
+      return sized("material", size);
    }
 
    public static FontRenderer axiformaBold(float size) {
-      return get("axiforma_bold", size, () -> Fonts.zenUiBold, 32.0F);
+      return sized("axiforma_bold", size);
    }
 
    public static FontRenderer axiformaRegular(float size) {
-      return get("axiforma_regular", size, () -> Fonts.zenUi, 32.0F);
+      return sized("axiforma_regular", size);
    }
 
    public static FontRenderer axiformaExtraBold(float size) {
-      return get("axiforma_extrabold", size, () -> Fonts.zenUiExtraBold, 32.0F);
+      return sized("axiforma_extrabold", size);
    }
 }

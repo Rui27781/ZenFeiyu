@@ -71,6 +71,17 @@ public class ZenFeiyu {
       this.moduleManager.getModule(ClickGUIModule.class).setEnabled(false);
       this.eventManager.register(new MasterEventBridge(this.masterEventBus));
       this.eventManager.register(new shit.zen.hud.HudRenderer());
+      if (Boolean.getBoolean("zen.debug.openGui")) {
+         Thread debugThread = new Thread(() -> {
+            try { Thread.sleep(22000L); } catch (InterruptedException ignored) { return; }
+            net.minecraft.client.Minecraft minecraft = net.minecraft.client.Minecraft.getInstance();
+            if (minecraft != null) {
+               minecraft.execute(() -> minecraft.setScreen(new shit.zen.gui.NewClickGui()));
+            }
+         }, "zen-debug-gui");
+         debugThread.setDaemon(true);
+         debugThread.start();
+      }
       this.eventManager.register(getInstance());
       this.eventManager.register(this.eventWrapper);
       this.eventManager.register(new RotationManager());

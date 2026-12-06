@@ -64,13 +64,17 @@ public final class RenderUtil {
       if (graphics == null || width <= 0.0F || height <= 0.0F) {
          return;
       }
-      int layers = 5;
+      int layers = 12;
+      int baseAlpha = color >>> 24;
       for (int i = layers; i >= 1; i--) {
-         float spread = i * 1.6F;
-         int alpha = (int)((color >>> 24) / (float)layers);
+         float t = i / (float)layers;
+         float spread = 0.6F + t * 6.0F;
+         int alpha = Math.max(1, (int)(baseAlpha * 0.10F * (1.0F - t) + baseAlpha * 0.02F));
          int shade = (alpha & 0xFF) << 24 | color & 0xFFFFFF;
-         RenderUtils.drawRoundedRect(graphics, x - spread, y - spread + 1.5F, width + spread * 2.0F, height + spread * 2.0F, radius + spread, shade);
+         RenderUtils.drawRoundedRect(graphics, x - spread, y - spread + 1.0F, width + spread * 2.0F, height + spread * 2.0F, radius + spread, shade);
       }
+      int coreAlpha = Math.max(1, (int)(baseAlpha * 0.35F));
+      RenderUtils.drawRoundedRect(graphics, x - 0.5F, y - 0.5F, width + 1.0F, height + 1.0F, radius, (coreAlpha & 0xFF) << 24 | color & 0xFFFFFF);
    }
 
    public static void drawRoundedRectCorners(Object pose, float x, float y, float width, float height, float radius, boolean tl, boolean tr, boolean br, boolean bl, int color) {

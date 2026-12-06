@@ -91,7 +91,7 @@ public class Font {
       }
 
       if (name != null) {
-         this.guiTextureLocation = this.registerGuiTexture(name, bitmap, textureSize);
+         this.guiTextureLocation = this.registerGuiTexture(name + "_" + height + "_" + textureSize, bitmap, textureSize);
       }
    }
 
