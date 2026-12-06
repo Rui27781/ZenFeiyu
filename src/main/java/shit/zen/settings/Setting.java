@@ -33,4 +33,7 @@ public abstract class Setting<T> {
    public abstract T getValue();
 
    public abstract void setValue(T value);
+
+   public void onChanged(T oldValue, T newValue) {
+   }
 }

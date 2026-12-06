@@ -26,6 +26,11 @@ public class StringSetting extends Setting<String> {
       this.maxLength = maxLength;
    }
 
+   public StringSetting withDefault(String value) {
+      this.setValue(value);
+      return this;
+   }
+
    public StringSetting maxLength(int maxLength) {
       this.maxLength = maxLength;
       return this;

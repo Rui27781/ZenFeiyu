@@ -82,6 +82,7 @@ import net.minecraft.world.phys.Vec3;
    category = Category.MOVEMENT
 )
 public class Scaffold extends Module {
+   public static Scaffold INSTANCE;
    private static final int MARK_SIDE_COLOR = 0x46FFFFFF;
    private static final int MARK_LINE_COLOR = 0x96FFFFFF;
 
@@ -312,6 +313,7 @@ public class Scaffold extends Module {
 
    public Scaffold() {
       super("Scaffold", "自动打撸", Category.MOVEMENT);
+      INSTANCE = this;
    }
 
    public static boolean isValidStack(ItemStack stack) {

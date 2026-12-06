@@ -20,6 +20,11 @@ public class NumberSetting extends Setting<Number> {
       this.setVisibility(value::isVisible);
    }
 
+   public NumberSetting(String name, Number value, Number min, Number max, Number step, shit.zen.settings.SettingVisibility visibility) {
+      this(name, value, min, max, step);
+      this.setVisibility(visibility);
+   }
+
    public NumberSetting(String name, Number value, Number min, Number max, Number step) {
       super(name);
       this.value = null;

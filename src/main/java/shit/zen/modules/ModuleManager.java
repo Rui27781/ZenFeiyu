@@ -62,6 +62,7 @@ import shit.zen.modules.impl.render.Scoreboard;
 import shit.zen.modules.impl.render.ScoreboardSpoof;
 import shit.zen.modules.impl.render.TimeChanger;
 import shit.zen.modules.impl.render.ViewClip;
+import shit.zen.modules.impl.render.Watermark;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -92,6 +93,7 @@ public class ModuleManager {
       this.registerModule(
          new FreeLook(),
          new PotionEffectsHud(),
+         new Watermark(),
          new Aura(),
          new Criticals(),
          new AutoThrow(),
