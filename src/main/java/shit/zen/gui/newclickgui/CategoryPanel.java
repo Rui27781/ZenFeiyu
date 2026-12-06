@@ -141,12 +141,14 @@ extends UIElement {
                 moduleElement.setHovered(false);
             }
         }
+        guiGraphics.enableScissor((int)this.posX, (int)(this.posY + 20.0f), (int)(this.posX + 120.0f), (int)(this.posY + this.panelHeight));
         for (ModuleElement moduleElement : visibleModules) {
             moduleElement.setX(this.posX);
             moduleElement.setY(elementY);
             moduleElement.render(clickGui, guiGraphics, poseStack, mouseX, mouseY, alpha, partialTicks);
             elementY += moduleElement.getHeight();
         }
+        guiGraphics.disableScissor();
         RenderUtil.drawGradientV(poseStack, this.posX + 0.5f, this.posY + 20.0f - 0.5f, 119.0f, 6.0f, ColorUtil.withAlpha(-16777216, 0.36f * alpha), ColorUtil.withAlpha(-16777216, 0.0f));
         StencilHelper.end();
         float tooltipAmount = this.tooltipTimer.getValueF();
