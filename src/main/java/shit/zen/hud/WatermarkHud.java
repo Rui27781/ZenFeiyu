@@ -69,7 +69,8 @@ implements IHudElement {
     }
 
     @Override
-    public void renderGui(GuiGraphics guiGraphics, PoseStack poseStack, float x, float y, float width, float height, float alpha) {
+    public void renderGui(GuiGraphics guiGraphics, Object stack, float x, float y, float width, float height, float alpha) {
+        var poseStack = guiGraphics.pose();
     }
 
     @Override

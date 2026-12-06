@@ -21,6 +21,20 @@ public final class RenderUtil {
       return GuiContext.get();
    }
 
+   public static void pushScissor(int x, int y, int width, int height) {
+      shit.zen.render.DrawContext canvas = shit.zen.render.GlHelper.getCanvas();
+      if (canvas != null) {
+         canvas.getGuiGraphics().enableScissor(x, y, x + width, y + height);
+      }
+   }
+
+   public static void popScissor() {
+      shit.zen.render.DrawContext canvas = shit.zen.render.GlHelper.getCanvas();
+      if (canvas != null) {
+         canvas.getGuiGraphics().disableScissor();
+      }
+   }
+
    public static boolean isHovered(float x, float y, float width, float height, int mouseX, int mouseY) {
       return mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height;
    }
